@@ -8,7 +8,11 @@
   <title>Crownlog — Clash Royale Tracker</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="arsenal.css">
+  <script src="config.js" defer></script>
+  <script src="tracker-core.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="arsenal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">К статистике</a>
@@ -20,6 +24,20 @@
   <main id="main" class="container">
     <div class="page-heading"><div><p class="eyebrow">ТВОЯ ИГРА. В ЦИФРАХ.</p><h1>Каждая колода —<br><span>новая история.</span></h1></div><p class="heading-note">Следи за прогрессом.<br>Находи свою выигрышную комбинацию.</p></div>
     <div id="status" class="status" role="status" aria-live="polite">Загружаем боевой журнал…</div>
+    <section class="panel account-panel" aria-labelledby="account-title">
+      <div class="section-heading"><div><p class="eyebrow">ПРОФИЛИ</p><h2 id="account-title">Кого смотрим?</h2></div><button type="button" class="button" id="home-profile">Основной аккаунт</button></div>
+      <form id="player-form" class="inline-form">
+        <label for="tag-input">Тег игрока<input id="tag-input" placeholder="#2098L9UP0C" maxlength="21" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+        <button class="button primary-button" id="open-player" type="submit">Открыть игрока →</button>
+      </form>
+      <p id="account-status" class="muted" role="status" aria-live="polite">Основной аккаунт собирается через GitHub Actions.</p>
+      <div id="saved-profiles" class="saved-profiles" aria-label="Сохранённые профили"></div>
+      <details id="api-settings"><summary>Настройка подключения API</summary>
+        <p class="muted">Один раз вставь адрес своего Cloudflare Worker. Нужен адрес вида https://crownlog-api.имя.workers.dev — не API-ключ.</p>
+        <form id="worker-form" class="inline-form"><label for="worker-url">Адрес Worker<input id="worker-url" type="url" placeholder="https://crownlog-api.имя.workers.dev" autocomplete="url" required></label><button type="submit" class="button">Сохранить адрес</button></form>
+        <p class="muted">Адрес хранится только в этом браузере. Чтобы задать его всем посетителям, укажи workerUrl в docs/config.js. Инструкция — в WORKER_SETUP.md.</p>
+      </details>
+    </section>
     <section class="player-panel panel" aria-label="Карточка игрока">
       <div class="player-identity"><div class="avatar" aria-hidden="true">♛</div><div><p class="eyebrow">ПРОФИЛЬ ИГРОКА</p><h2 id="player-name">Твой следующий рекорд</h2><p class="muted"><span id="player-tag">Тег ещё не настроен</span><span id="player-clan"></span></p></div></div>
       <div class="player-meta"><span class="badge" id="player-trophies">♜ — трофеев</span><span id="updated-at" class="muted">Ожидаем первый сбор</span></div>
@@ -40,6 +58,20 @@
       <p class="section-description">Выбери колоду, чтобы посмотреть матчи и неудобных соперников.</p>
       <div class="table-scroll"><table class="deck-table"><caption class="sr-only">Статистика всех колод для выбранного режима</caption><thead><tr><th scope="col">КОЛОДА / 8 КАРТ</th><th scope="col">ИГРЫ</th><th scope="col">В / П / Н</th><th scope="col">ВИНРЕЙТ</th><th scope="col">СР. КОРОНЫ</th><th scope="col"><span class="sr-only">Детали</span></th></tr></thead><tbody id="deck-rows"></tbody></table></div>
       <div class="empty-state" id="empty-state" hidden><span class="empty-icon" aria-hidden="true">♧</span><h3>История начинается здесь</h3><p>После первого запуска GitHub Actions здесь появятся твои колоды и результаты боёв.</p></div>
+    </section>
+    <section class="panel arsenal-panel" aria-labelledby="arsenal-title">
+      <div class="section-heading"><div><p class="eyebrow">ИГРАЙ ТЕМ, ЧТО ПРОКАЧАНО</p><h2 id="arsenal-title">Мои карты и доступные колоды</h2></div><span class="count" id="collection-count">0 карт</span></div>
+      <p class="section-description">Подбор по уровню: твои колоды, замеченные у соперников и базовые шаблоны. Это не рейтинг текущей меты и не прогноз побед.</p>
+      <div class="arsenal-controls">
+        <label for="minimum-level">Прокачано — это уровень от<select id="minimum-level"><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14" selected>14</option><option value="15">15</option><option value="16">16</option></select></label>
+        <label for="max-shortfalls">Показывать колоды<select id="max-shortfalls"><option value="0">Только готовые 8/8</option><option value="1">Не хватает ≤ 1 карты</option><option value="2" selected>Не хватает ≤ 2 карт</option><option value="8">Все варианты</option></select></label>
+        <label for="deck-source">Источник<select id="deck-source"><option value="all">Все источники</option><option value="own">Мои бои</option><option value="opponent">Соперники</option><option value="template">Базовые шаблоны</option></select></label>
+      </div>
+      <p id="collection-status" class="muted arsenal-status" role="status">Для подбора нужны уровни из полного профиля.</p>
+      <details class="collection-details"><summary>Показать мои карты <span id="ready-count"></span></summary><label class="search-label" for="card-search">Поиск карты<input type="search" id="card-search" placeholder="Название карты из API"></label><label class="checkbox-label"><input type="checkbox" id="only-upgraded"> Только от выбранного уровня</label><div id="collection-grid" class="collection-grid"></div></details>
+      <div id="suggested-decks" class="suggested-grid"></div><p id="suggested-empty" class="muted arsenal-status" hidden>Подходящих вариантов пока нет. Снизь порог уровня или разреши больше недокачанных карт.</p>
+      <button type="button" class="button arsenal-more" id="more-suggestions" hidden>Показать ещё колоды</button>
+      <p class="muted arsenal-status">Подбор сравнивает 8 обычных карт. Эволюции, герои, башенные бойцы и доступные слоты отдельно не проверяются. «Готово» означает только наличие и уровень этих восьми карт.</p>
     </section>
     <aside class="footnote"><span aria-hidden="true">ⓘ</span> Винрейт = победы / все игры, включая ничьи. В статистике — матчи 1×1 с колодой из 8 карт. <span id="excluded-note"></span></aside>
     <footer><span class="brand-footer">crownlog<span>.</span></span><span>Меньше догадок. Больше побед.</span><span>Неофициальный фан-проект · не связан с Supercell</span></footer>

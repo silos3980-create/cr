@@ -192,15 +192,14 @@ def build_stats(battles: list, tag: str, updated_at: str | None = None) -> dict:
     }
 
 
-def fetch_battlelog(token: str, tag: str) -> list:
-    endpoint = f"{API_BASE}/players/{quote(tag, safe='')}/battlelog"
+def fetch_api_json(token: str, tag: str, suffix: str = ""):
+    endpoint = f"{API_BASE}/players/{quote(tag, safe='')}{suffix}"
     request = Request(endpoint, headers={"Authorization": f"Bearer {token}",
                       "Accept": "application/json", "User-Agent": "Crownlog/1.0"})
     for attempt in range(4):
         try:
             with urlopen(request, timeout=30) as response:
                 payload = json.load(response)
-            validate_battles(payload)
             return payload
         except HTTPError as exc:
             if (exc.code == 429 or 500 <= exc.code < 600) and attempt < 3:
@@ -220,6 +219,12 @@ def fetch_battlelog(token: str, tag: str) -> list:
         except (json.JSONDecodeError, UnicodeError):
             raise ValueError("API returned invalid JSON; archive was not changed.") from None
     raise RuntimeError("Could not retrieve battle log.")
+
+
+def fetch_battlelog(token: str, tag: str) -> list:
+    payload = fetch_api_json(token, tag, "/battlelog")
+    validate_battles(payload)
+    return payload
 
 
 def main() -> int:

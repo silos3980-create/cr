@@ -189,7 +189,7 @@ function render() {
   $("player-name").textContent = stats.player.name || "Твой следующий рекорд";
   $("player-tag").textContent = stats.player.tag || "Тег ещё не настроен";
   $("player-clan").textContent = stats.player.clan ? ` · ${stats.player.clan}` : "";
-  $("player-trophies").textContent = `♜ ${Number.isFinite(stats.player.startingTrophies) ? number.format(stats.player.startingTrophies) : "—"} трофеев перед последним боем`;
+  $("player-trophies").textContent = Number.isFinite(stats.player.trophies) ? `♜ ${number.format(stats.player.trophies)} трофеев` : `♜ ${Number.isFinite(stats.player.startingTrophies) ? number.format(stats.player.startingTrophies) : "—"} трофеев перед последним боем`;
   $("updated-at").textContent = stats.updatedAt ? `Данные обновлены ${formatDate(stats.updatedAt)}` : "Ожидаем первый сбор";
   $("archive-note").textContent = `В архиве ${number.format(stats.archivedBattles)} боёв`;
   $("excluded-note").textContent = stats.excludedBattles ? `Не учтено: ${stats.excludedBattles}.` : "";
@@ -198,6 +198,8 @@ function render() {
 }
 
 async function loadData() {
+  if (state.externalTag && window.openExternalPlayer) return window.openExternalPlayer(state.externalTag);
+  const generation = state.loadGeneration = (state.loadGeneration || 0) + 1;
   $("refresh").disabled = true;
   $("status").className = "status";
   $("status").textContent = "Загружаем боевой журнал…";
@@ -216,17 +218,28 @@ async function loadData() {
     if (stats.archivedBattles !== battles.length || stats.matches.some((match) => !battleMap.has(match.battleTime))) {
       throw new Error("JSON-файлы ещё синхронизируются. Повтори обновление через минуту");
     }
+    if (generation !== state.loadGeneration) return;
     state.stats = stats;
     state.battles = battleMap;
+    state.profile = null;
     if ($("deck-dialog").open) $("deck-dialog").close();
     render();
+    window.dispatchEvent(new Event("crownlog:data"));
+    fetchJSON("data/profile.json").then((snapshot) => {
+      if (generation === state.loadGeneration && snapshot.player?.tag === stats.player.tag) {
+        state.profile = snapshot.player;
+        state.profileFetchedAt = snapshot.fetchedAt;
+        window.dispatchEvent(new Event("crownlog:data"));
+      }
+    }).catch(() => { /* Older deployments may not contain a collection snapshot yet. */ });
     $("status").textContent = stats.archivedBattles ? "● Архив загружен · сбор по расписанию каждые 10 минут" :
       "Пока нет данных. Настрой секреты и запусти workflow — инструкция в README.";
   } catch (error) {
+    if (generation !== state.loadGeneration) return;
     $("status").className = "status error";
     $("status").textContent = `Не удалось обновить данные. ${error.message}. Открывай сайт через HTTP, не file://. ${state.stats ? "Показаны ранее загруженные данные." : ""}`;
   } finally {
-    $("refresh").disabled = false;
+    if (generation === state.loadGeneration) $("refresh").disabled = false;
   }
 }
 

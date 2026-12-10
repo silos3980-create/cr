@@ -1,0 +1,10 @@
+{
+  "name": "crownlog-api",
+  "main": "worker.js",
+  "compatibility_date": "2025-04-01",
+  "workers_dev": true,
+  "vars": { "ALLOWED_ORIGIN": "https://silos3980-create.github.io" },
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "31001", "simple": { "limit": 12, "period": 60 } }
+  ]
+}
