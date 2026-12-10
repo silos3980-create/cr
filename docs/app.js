@@ -1,0 +1,253 @@
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const state = { stats: null, battles: new Map(), mode: "All", sort: "games", deck: null, limit: 20 };
+const number = new Intl.NumberFormat("ru-RU");
+const percent = (value) => `${Number(value || 0).toLocaleString("ru-RU", { maximumFractionDigits: 1 })}%`;
+const labels = { wins: "ПОБЕДА", losses: "ПОРАЖЕНИЕ", draws: "НИЧЬЯ" };
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = String(text);
+  return node;
+}
+
+function icon(card) {
+  const fallback = () => element("span", "card-fallback", (card.name || "Карта").slice(0, 4));
+  let url;
+  try { url = new URL(card.iconUrls?.medium); } catch { return fallback(); }
+  if (url.protocol !== "https:") return fallback();
+  const image = element("img", "card-icon");
+  image.src = url.href;
+  image.alt = card.name || `Карта ${card.id}`;
+  image.title = image.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.referrerPolicy = "no-referrer";
+  image.addEventListener("error", () => image.replaceWith(fallback()), { once: true });
+  return image;
+}
+
+function cardStrip(cards) {
+  const strip = element("div", "deck-cards");
+  for (const card of cards || []) strip.append(icon(card));
+  return strip;
+}
+
+function progress(value) {
+  const bar = element("div", "progress");
+  const fill = element("div", `progress-fill${value < 50 ? " low" : ""}`);
+  fill.style.width = `${Math.max(0, Math.min(100, Number(value) || 0))}%`;
+  bar.append(fill);
+  bar.setAttribute("aria-hidden", "true");
+  return bar;
+}
+
+function battleDate(value) {
+  const match = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})\.(\d+)Z$/.exec(value || "");
+  if (!match) return "Неизвестная дата";
+  return formatDate(`${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}:${match[6]}Z`);
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("ru-RU", {
+    day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+  });
+}
+
+function selectedMetrics(deck) {
+  return state.mode === "All" ? deck : deck.modes[state.mode];
+}
+
+function renderSummary() {
+  const stats = state.mode === "All" ? state.stats.summary : state.stats.modes[state.mode];
+  const cards = [
+    ["Всего боёв", number.format(stats.games), "В выбранном режиме", "⚔"],
+    ["Винрейт", percent(stats.winRate), "Каждая победа имеет значение", "↗", true],
+    ["Победы / поражения", `${number.format(stats.wins)} / ${number.format(stats.losses)}`, `Ничьих: ${number.format(stats.draws)}`, "◎"],
+    ["Средние короны", stats.averageCrowns.toLocaleString("ru-RU"), "За один матч", "♛"]
+  ];
+  $("summary").replaceChildren(...cards.map(([title, value, hint, symbol, accent]) => {
+    const card = element("article", `summary-card${accent ? " accent" : ""}`);
+    const decorative = element("span", "summary-symbol", symbol);
+    decorative.setAttribute("aria-hidden", "true");
+    card.append(element("p", "summary-label", title), element("p", "summary-number", value),
+      element("p", "summary-hint", hint), decorative);
+    return card;
+  }));
+}
+
+function renderDecks() {
+  const decks = state.stats.decks.filter((deck) => selectedMetrics(deck)?.games > 0);
+  const lastPlayedInMode = (deck) => state.mode === "All" ? deck.lastPlayed : state.stats.matches.find((match) => match.deckId === deck.id && match.mode === state.mode)?.battleTime || deck.lastPlayed;
+  decks.sort((a, b) => state.sort === "recent" ? lastPlayedInMode(b).localeCompare(lastPlayedInMode(a)) :
+    selectedMetrics(b)[state.sort] - selectedMetrics(a)[state.sort] || b.games - a.games);
+  $("deck-count").textContent = decks.length;
+  $("empty-state").hidden = decks.length > 0;
+  $("empty-state").querySelector("h3").textContent = state.stats.archivedBattles ? "В этом режиме пока нет колод" : "История начинается здесь";
+  $("empty-state").querySelector("p").textContent = state.stats.archivedBattles ? "Выбери другой режим или дождись новых матчей 1×1 с колодой из 8 карт." : "После первого запуска GitHub Actions здесь появятся твои колоды и результаты боёв.";
+  $("deck-rows").replaceChildren(...decks.map((deck) => {
+    const stats = selectedMetrics(deck);
+    const row = element("tr");
+    const cardsCell = element("td");
+    const open = element("button", "deck-open");
+    open.type = "button";
+    open.setAttribute("aria-label", `Открыть колоду: ${deck.cards.map((card) => card.name).join(", ")}`);
+    open.append(cardStrip(deck.cards), element("p", "deck-caption", `Последняя игра · ${battleDate(lastPlayedInMode(deck))}`));
+    open.addEventListener("click", () => openDeck(deck));
+    cardsCell.append(open);
+    const result = element("td", "results");
+    result.append(element("span", "win-text", stats.wins), " / ", element("span", "loss-text", stats.losses), ` / ${stats.draws}`);
+    const rate = element("td", "winrate");
+    rate.append(element("span", "winrate-value", percent(stats.winRate)), progress(stats.winRate));
+    const action = element("td");
+    const button = element("button", "detail-link", "↗");
+    button.type = "button";
+    button.setAttribute("aria-label", "Открыть статистику колоды");
+    button.addEventListener("click", () => openDeck(deck));
+    action.append(button);
+    row.append(cardsCell, element("td", "", number.format(stats.games)), result, rate,
+      element("td", "", `♛ ${stats.averageCrowns.toLocaleString("ru-RU")}`), action);
+    return row;
+  }));
+}
+
+
+function deckMatches() {
+  return state.stats.matches.filter((match) => match.deckId === state.deck.id &&
+    (state.mode === "All" || match.mode === state.mode));
+}
+
+function participants(battle) {
+  const tag = state.stats.player.tag.toUpperCase();
+  const team = battle?.team || [];
+  const opponents = battle?.opponent || [];
+  if (team.some((player) => player.tag?.toUpperCase() === tag)) return opponents[0] || {};
+  return team[0] || {};
+}
+
+function renderMatches(matches) {
+  $("matches").replaceChildren(...matches.slice(0, state.limit).map((match) => {
+    const enemy = participants(state.battles.get(match.battleTime));
+    const entry = element("article", "match");
+    const heading = element("div", "match-heading");
+    heading.append(element("span", "", enemy.name || "Соперник"),
+      element("strong", "", `${match.crowns} : ${match.opponentCrowns}`));
+    const resultClass = match.result === "wins" ? "win-text" : match.result === "losses" ? "loss-text" : "muted";
+    entry.append(heading, element("span", `outcome ${resultClass}`, labels[match.result]),
+      element("p", "muted small", `${battleDate(match.battleTime)} · ${match.mode}`), cardStrip(enemy.cards));
+    return entry;
+  }));
+  $("more-matches").hidden = matches.length <= state.limit;
+}
+
+function renderMatchups(matches) {
+  const cards = new Map();
+  for (const match of matches) {
+    const seen = new Set();
+    for (const card of participants(state.battles.get(match.battleTime)).cards || []) {
+      if (!Number.isInteger(card.id) || seen.has(card.id)) continue;
+      seen.add(card.id);
+      const stats = cards.get(card.id) || { card, games: 0, wins: 0, losses: 0, draws: 0 };
+      stats.games += 1;
+      stats[match.result] += 1;
+      cards.set(card.id, stats);
+    }
+  }
+  const sorted = [...cards.values()].sort((a, b) => b.games - a.games || a.wins / a.games - b.wins / b.games);
+  $("matchups").replaceChildren(...sorted.map((stats) => {
+    const row = element("div", "matchup");
+    const name = element("div");
+    name.append(element("p", "matchup-name", stats.card.name || `Карта ${stats.card.id}`),
+      element("small", "", `${stats.games} игр · ${stats.wins}В / ${stats.losses}П / ${stats.draws}Н`));
+    const rate = 100 * stats.wins / stats.games;
+    const result = element("div", "matchup-result");
+    result.append(element("span", rate >= 50 ? "win-text" : "loss-text", percent(rate)), progress(rate));
+    row.append(icon(stats.card), name, result);
+    return row;
+  }));
+  if (!sorted.length) $("matchups").append(element("p", "muted", "Нет данных о картах соперников."));
+}
+
+function openDeck(deck) {
+  state.deck = deck;
+  state.limit = 20;
+  $("detail-mode").textContent = state.mode === "All" ? "ВСЕ РЕЖИМЫ" : state.mode.toUpperCase();
+  $("detail-cards").replaceChildren(...deck.cards.map(icon));
+  const stats = selectedMetrics(deck);
+  $("detail-summary").textContent = `${stats.games} игр · ${stats.wins} побед · ${stats.losses} поражений · ${stats.draws} ничьих · Винрейт ${percent(stats.winRate)} · Средние короны ${stats.averageCrowns}`;
+  const matches = deckMatches();
+  renderMatches(matches);
+  renderMatchups(matches);
+  $("deck-dialog").showModal();
+}
+
+function render() {
+  const stats = state.stats;
+  $("player-name").textContent = stats.player.name || "Твой следующий рекорд";
+  $("player-tag").textContent = stats.player.tag || "Тег ещё не настроен";
+  $("player-clan").textContent = stats.player.clan ? ` · ${stats.player.clan}` : "";
+  $("player-trophies").textContent = `♜ ${Number.isFinite(stats.player.startingTrophies) ? number.format(stats.player.startingTrophies) : "—"} трофеев перед последним боем`;
+  $("updated-at").textContent = stats.updatedAt ? `Данные обновлены ${formatDate(stats.updatedAt)}` : "Ожидаем первый сбор";
+  $("archive-note").textContent = `В архиве ${number.format(stats.archivedBattles)} боёв`;
+  $("excluded-note").textContent = stats.excludedBattles ? `Не учтено: ${stats.excludedBattles}.` : "";
+  renderSummary();
+  renderDecks();
+}
+
+async function loadData() {
+  $("refresh").disabled = true;
+  $("status").className = "status";
+  $("status").textContent = "Загружаем боевой журнал…";
+  try {
+    const stamp = Date.now();
+    const fetchJSON = async (path) => {
+      const response = await fetch(`${path}?v=${stamp}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}: ${path}`);
+      return response.json();
+    };
+    const [stats, battles] = await Promise.all([fetchJSON("data/stats.json"), fetchJSON("data/battles.json")]);
+    if (stats.schemaVersion !== 1 || !Array.isArray(stats.decks) || !Array.isArray(stats.matches) || !Array.isArray(battles)) {
+      throw new Error("Неподдерживаемый формат данных");
+    }
+    const battleMap = new Map(battles.map((battle) => [battle.battleTime, battle]));
+    if (stats.archivedBattles !== battles.length || stats.matches.some((match) => !battleMap.has(match.battleTime))) {
+      throw new Error("JSON-файлы ещё синхронизируются. Повтори обновление через минуту");
+    }
+    state.stats = stats;
+    state.battles = battleMap;
+    if ($("deck-dialog").open) $("deck-dialog").close();
+    render();
+    $("status").textContent = stats.archivedBattles ? "● Архив загружен · сбор по расписанию каждые 10 минут" :
+      "Пока нет данных. Настрой секреты и запусти workflow — инструкция в README.";
+  } catch (error) {
+    $("status").className = "status error";
+    $("status").textContent = `Не удалось обновить данные. ${error.message}. Открывай сайт через HTTP, не file://. ${state.stats ? "Показаны ранее загруженные данные." : ""}`;
+  } finally {
+    $("refresh").disabled = false;
+  }
+}
+
+for (const tab of document.querySelectorAll("[data-mode]")) {
+  tab.addEventListener("click", () => {
+    state.mode = tab.dataset.mode;
+    for (const item of document.querySelectorAll("[data-mode]")) {
+      const active = item === tab;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    }
+    if (state.stats) { renderSummary(); renderDecks(); }
+  });
+}
+$("sort").addEventListener("change", (event) => { state.sort = event.target.value; if (state.stats) renderDecks(); });
+$("refresh").addEventListener("click", loadData);
+$("close-dialog").addEventListener("click", () => $("deck-dialog").close());
+$("deck-dialog").addEventListener("click", (event) => {
+  const rect = $("deck-dialog").getBoundingClientRect();
+  if (event.target === $("deck-dialog") && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) $("deck-dialog").close();
+});
+$("more-matches").addEventListener("click", () => { state.limit += 20; renderMatches(deckMatches()); });
+loadData();
+

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="Личная статистика Clash Royale: колоды, матчи и соперники.">
+  <title>Crownlog — Clash Royale Tracker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К статистике</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Crownlog — главная"><span class="brand-mark" aria-hidden="true">♛</span> crownlog<span class="brand-dot">.</span></a>
+    <span class="topbar-label">CLASH ROYALE · PERSONAL TRACKER</span>
+    <button class="button button-small" id="refresh" type="button">↻ <span>Обновить</span></button>
+  </header>
+  <main id="main" class="container">
+    <div class="page-heading"><div><p class="eyebrow">ТВОЯ ИГРА. В ЦИФРАХ.</p><h1>Каждая колода —<br><span>новая история.</span></h1></div><p class="heading-note">Следи за прогрессом.<br>Находи свою выигрышную комбинацию.</p></div>
+    <div id="status" class="status" role="status" aria-live="polite">Загружаем боевой журнал…</div>
+    <section class="player-panel panel" aria-label="Карточка игрока">
+      <div class="player-identity"><div class="avatar" aria-hidden="true">♛</div><div><p class="eyebrow">ПРОФИЛЬ ИГРОКА</p><h2 id="player-name">Твой следующий рекорд</h2><p class="muted"><span id="player-tag">Тег ещё не настроен</span><span id="player-clan"></span></p></div></div>
+      <div class="player-meta"><span class="badge" id="player-trophies">♜ — трофеев</span><span id="updated-at" class="muted">Ожидаем первый сбор</span></div>
+    </section>
+    <section class="workspace" aria-label="Фильтры">
+      <div class="tabs" role="group" aria-label="Режим боя">
+        <button type="button" class="tab active" data-mode="All" aria-pressed="true">Все режимы</button>
+        <button type="button" class="tab" data-mode="Ladder" aria-pressed="false">Ladder</button>
+        <button type="button" class="tab" data-mode="Path of Legends" aria-pressed="false">Path of Legends</button>
+        <button type="button" class="tab" data-mode="Challenges" aria-pressed="false">Challenges</button>
+        <button type="button" class="tab" data-mode="Other" aria-pressed="false">Другие</button>
+      </div>
+      <span class="archive-note" id="archive-note">Личный архив · без сброса</span>
+    </section>
+    <section class="summary-grid" id="summary" aria-label="Общая статистика"></section>
+    <section class="panel decks-panel" aria-labelledby="decks-title">
+      <div class="section-heading"><div><p class="eyebrow">ТВОЙ АРСЕНАЛ</p><h2 id="decks-title">Колоды <span class="count" id="deck-count">0</span></h2></div><label class="sort-label">Сортировать <select id="sort"><option value="games">По числу игр</option><option value="winRate">По винрейту</option><option value="recent">Сначала новые</option></select></label></div>
+      <p class="section-description">Выбери колоду, чтобы посмотреть матчи и неудобных соперников.</p>
+      <div class="table-scroll"><table class="deck-table"><caption class="sr-only">Статистика всех колод для выбранного режима</caption><thead><tr><th scope="col">КОЛОДА / 8 КАРТ</th><th scope="col">ИГРЫ</th><th scope="col">В / П / Н</th><th scope="col">ВИНРЕЙТ</th><th scope="col">СР. КОРОНЫ</th><th scope="col"><span class="sr-only">Детали</span></th></tr></thead><tbody id="deck-rows"></tbody></table></div>
+      <div class="empty-state" id="empty-state" hidden><span class="empty-icon" aria-hidden="true">♧</span><h3>История начинается здесь</h3><p>После первого запуска GitHub Actions здесь появятся твои колоды и результаты боёв.</p></div>
+    </section>
+    <aside class="footnote"><span aria-hidden="true">ⓘ</span> Винрейт = победы / все игры, включая ничьи. В статистике — матчи 1×1 с колодой из 8 карт. <span id="excluded-note"></span></aside>
+    <footer><span class="brand-footer">crownlog<span>.</span></span><span>Меньше догадок. Больше побед.</span><span>Неофициальный фан-проект · не связан с Supercell</span></footer>
+  </main>
+  <dialog id="deck-dialog" aria-labelledby="detail-title">
+    <div class="dialog-heading"><div><p class="eyebrow" id="detail-mode">ДЕТАЛИ КОЛОДЫ</p><h2 id="detail-title">Боевой журнал</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Закрыть">×</button></div>
+    <div id="detail-cards" class="detail-cards"></div><div id="detail-summary" class="detail-summary"></div>
+    <div class="detail-columns"><section><h3>Последние матчи</h3><div id="matches"></div><button class="button" id="more-matches" type="button" hidden>Показать ещё</button></section><section><h3>Против карт соперника</h3><p class="muted small">Одна встреча на карту за матч. Маленькая выборка не показывает силу карты.</p><div id="matchups"></div></section></div>
+  </dialog>
+  <noscript><p class="noscript">Для отображения статистики включи JavaScript.</p></noscript>
+</body>
+</html>

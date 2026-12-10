@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "player": {
+    "tag": null,
+    "name": null,
+    "clan": null,
+    "startingTrophies": null
+  },
+  "archivedBattles": 0,
+  "excludedBattles": 0,
+  "summary": {
+    "games": 0,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "crowns": 0,
+    "winRate": 0,
+    "averageCrowns": 0
+  },
+  "modes": {
+    "Ladder": {
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "crowns": 0,
+      "winRate": 0,
+      "averageCrowns": 0
+    },
+    "Path of Legends": {
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "crowns": 0,
+      "winRate": 0,
+      "averageCrowns": 0
+    },
+    "Challenges": {
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "crowns": 0,
+      "winRate": 0,
+      "averageCrowns": 0
+    },
+    "Other": {
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "crowns": 0,
+      "winRate": 0,
+      "averageCrowns": 0
+    }
+  },
+  "decks": [],
+  "matches": []
+}
