@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
 
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+
     steps:
       - name: Check out main
         uses: actions/checkout@v6
@@ -38,16 +41,18 @@ jobs:
         env:
           CR_API_TOKEN: ${{ secrets.CR_API_TOKEN }}
           PLAYER_TAG: ${{ secrets.PLAYER_TAG }}
-        run: python scripts/fetch_battles.py
+        run: |
+          python scripts/fetch_battles.py
+          python scripts/fetch_profile.py
 
       - name: Commit changed JSON only
         shell: bash
         run: |
           set -euo pipefail
-          git add -- docs/data/battles.json docs/data/stats.json
+          git add -- docs/data/battles.json docs/data/stats.json docs/data/profile.json
 
           if git diff --cached --quiet; then
-            echo "No new data; no commit needed."
+            echo "No changed data."
             exit 0
           fi
 
