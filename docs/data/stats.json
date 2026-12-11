@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T13:24:41Z",
+  "updatedAt": "2026-12-11T14:58:19Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
     "clan": "Актив СНГ |||",
-    "startingTrophies": null
+    "startingTrophies": 14000
   },
-  "archivedBattles": 40,
-  "excludedBattles": 12,
+  "archivedBattles": 45,
+  "excludedBattles": 14,
   "summary": {
-    "games": 28,
-    "wins": 15,
-    "losses": 13,
+    "games": 31,
+    "wins": 16,
+    "losses": 15,
     "draws": 0,
-    "crowns": 28,
-    "winRate": 53.57,
-    "averageCrowns": 1.0
+    "crowns": 30,
+    "winRate": 51.61,
+    "averageCrowns": 0.97
   },
   "modes": {
     "Ladder": {
@@ -47,13 +47,13 @@
       "averageCrowns": 1.09
     },
     "Other": {
-      "games": 5,
-      "wins": 1,
-      "losses": 4,
+      "games": 8,
+      "wins": 2,
+      "losses": 6,
       "draws": 0,
-      "crowns": 3,
-      "winRate": 20.0,
-      "averageCrowns": 0.6
+      "crowns": 5,
+      "winRate": 25.0,
+      "averageCrowns": 0.62
     }
   },
   "decks": [
@@ -374,13 +374,136 @@
           "elixirCost": 4
         }
       ],
-      "lastPlayed": "20261206T120254.775Z",
-      "games": 3,
-      "wins": 1,
-      "losses": 2,
+      "lastPlayed": "20261211T143320.613Z",
+      "games": 5,
+      "wins": 2,
+      "losses": 3,
       "draws": 0,
-      "crowns": 3,
-      "winRate": 33.33,
+      "crowns": 4,
+      "winRate": 40.0,
+      "averageCrowns": 0.8,
+      "modes": {
+        "Ladder": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Path of Legends": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Challenges": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Other": {
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "draws": 0,
+          "crowns": 4,
+          "winRate": 40.0,
+          "averageCrowns": 0.8
+        }
+      }
+    },
+    {
+      "id": "26000011-26000018-26000026-26000027-26000041-26000049-28000004-28000017",
+      "cards": [
+        {
+          "id": 26000011,
+          "name": "Valkyrie",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png"
+          },
+          "elixirCost": 4
+        },
+        {
+          "id": 26000018,
+          "name": "Mini P.E.K.K.A",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png"
+          },
+          "elixirCost": 4
+        },
+        {
+          "id": 26000026,
+          "name": "Princess",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/bAwMcqp9EKVIKH3ZLm_m0MqZFSG72zG-vKxpx8aKoVs.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/bAwMcqp9EKVIKH3ZLm_m0MqZFSG72zG-vKxpx8aKoVs.png"
+          },
+          "elixirCost": 3
+        },
+        {
+          "id": 26000027,
+          "name": "Dark Prince",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png"
+          },
+          "elixirCost": 4
+        },
+        {
+          "id": 26000041,
+          "name": "Goblin Gang",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/NHflxzVAQT4oAz7eDfdueqpictb5vrWezn1nuqFhE4w.png"
+          },
+          "elixirCost": 3
+        },
+        {
+          "id": 26000049,
+          "name": "Bats",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png"
+          },
+          "elixirCost": 2
+        },
+        {
+          "id": 28000004,
+          "name": "Goblin Barrel",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/CoZdp5PpsTH858l212lAMeJxVJ0zxv9V-f5xC8Bvj5g.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/CoZdp5PpsTH858l212lAMeJxVJ0zxv9V-f5xC8Bvj5g.png"
+          },
+          "elixirCost": 3
+        },
+        {
+          "id": 28000017,
+          "name": "Giant Snowball",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/7MaJLa6hK9WN2_VIshuh5DIDfGwm0wEv98gXtAxLDPs.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/7MaJLa6hK9WN2_VIshuh5DIDfGwm0wEv98gXtAxLDPs.png"
+          },
+          "elixirCost": 2
+        }
+      ],
+      "lastPlayed": "20261210T141050.760Z",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "crowns": 1,
+      "winRate": 0.0,
       "averageCrowns": 1.0,
       "modes": {
         "Ladder": {
@@ -411,12 +534,12 @@
           "averageCrowns": 0
         },
         "Other": {
-          "games": 3,
-          "wins": 1,
-          "losses": 2,
+          "games": 1,
+          "wins": 0,
+          "losses": 1,
           "draws": 0,
-          "crowns": 3,
-          "winRate": 33.33,
+          "crowns": 1,
+          "winRate": 0.0,
           "averageCrowns": 1.0
         }
       }
@@ -663,6 +786,30 @@
     }
   ],
   "matches": [
+    {
+      "battleTime": "20261211T143320.613Z",
+      "deckId": "26000000-26000012-26000013-26000040-26000055-26000058-26000083-27000010",
+      "mode": "Other",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261210T141050.760Z",
+      "deckId": "26000011-26000018-26000026-26000027-26000041-26000049-28000004-28000017",
+      "mode": "Other",
+      "result": "losses",
+      "crowns": 1,
+      "opponentCrowns": 2
+    },
+    {
+      "battleTime": "20261210T140715.136Z",
+      "deckId": "26000000-26000012-26000013-26000040-26000055-26000058-26000083-27000010",
+      "mode": "Other",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
     {
       "battleTime": "20261209T012217.487Z",
       "deckId": "26000009-26000013-26000018-26000043-26000049-27000007-28000001-28000008",
