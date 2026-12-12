@@ -197,7 +197,7 @@ function openDeck(deck) {
   state.deck = deck;
   state.limit = 20;
   $("detail-mode").textContent = state.mode === "All" ? "ВСЕ РЕЖИМЫ" : state.mode.toUpperCase();
-  $("detail-cards").replaceChildren(...deck.cards.map(icon));
+  $("detail-cards").replaceChildren(...deck.cards.map(icon))
   const stats = selectedMetrics(deck);
   $("detail-summary").textContent = `${stats.games} игр · ${stats.wins} побед · ${stats.losses} поражений · ${stats.draws} ничьих · Винрейт ${percent(stats.winRate)} · Средние короны ${stats.averageCrowns}`;
   const matches = deckMatches();
