@@ -237,7 +237,7 @@ async function loadData() {
   } catch (error) {
     if (generation !== state.loadGeneration) return;
     $("status").className = "status error";
-    $("status").textContent = `Не удалось обновить данные. ${error.message}. Открывай сайт через HTTP, не file://. ${state.stats ? "Показаны ранее загруженные данные." : ""}`;
+    $("status").textContent = `Не удалось обновить данные. Включи ВПН. ${error.message}. Открывай сайт через HTTP, не file://. ${state.stats ? "Показаны ранее загруженные данные." : ""}`;
   } finally {
     if (generation === state.loadGeneration) $("refresh").disabled = false;
   }
