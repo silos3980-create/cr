@@ -22,7 +22,7 @@
     <button class="button button-small" id="refresh" type="button">↻ <span>Обновить</span></button>
   </header>
   <main id="main" class="container">
-    <div class="page-heading"><div><p class="eyebrow">ТВОЯ ИГРА. В ЦИФРАХ.</p><h1>Каждая колода —<br><span>новая история.</span></h1></div><p class="heading-note">Следи за прогрессом.<br>Находи свою выигрышную комбинацию.</p></div>
+    <div class="page-heading"><div><p class="eyebrow">ТВОЯ ИГРА В ЦИФРАХ.</p><h1>Каждая колода —<br><span>новая история.</span></h1></div><p class="heading-note">Следи за прогрессом.<br>Находи свою выигрышную комбинацию.</p></div>
     <div id="status" class="status" role="status" aria-live="polite">Загружаем боевой журнал…</div>
     <section class="panel account-panel" aria-labelledby="account-title">
       <div class="section-heading"><div><p class="eyebrow">ПРОФИЛИ</p><h2 id="account-title">Кого смотрим?</h2></div><button type="button" class="button" id="home-profile">Основной аккаунт</button></div>
@@ -32,7 +32,7 @@
       </form>
       <p id="account-status" class="muted" role="status" aria-live="polite">Основной аккаунт собирается через GitHub Actions.</p>
       <div id="saved-profiles" class="saved-profiles" aria-label="Сохранённые профили"></div>
-      <details id="api-settings" hidden><summary>Настройка подключения API</summary>
+      <details id="api-settings"><summary>Настройка подключения API</summary>
         <p class="muted">Один раз вставь адрес своего Cloudflare Worker. Нужен адрес вида https://crownlog-api.silos3980.workers.dev — не API-ключ.</p>
         <form id="worker-form" class="inline-form"><label for="worker-url">Адрес Worker<input id="worker-url" type="url" placeholder="https://crownlog-api.silos3980.workers.dev" autocomplete="url" required></label><button type="submit" class="button">Сохранить адрес</button></form>
         <p class="muted">Адрес хранится только в этом браузере. Чтобы задать его всем посетителям, укажи workerUrl в docs/config.js. Инструкция — в WORKER_SETUP.md.</p>
