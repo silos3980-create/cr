@@ -90,9 +90,9 @@
       renderSaved();
     } catch (error) {
       if (generation !== state.loadGeneration) return;
-      if (validCache) applySnapshot(cached, `Не удалось обновить: ${error.message}. Показан локальный снимок от ${formatDate(cached.fetchedAt)}.`);
+      if (validCache) applySnapshot(cached, `Не удалось обновить(влючи ВПН): ${error.message}. Показан локальный снимок от ${formatDate(cached.fetchedAt)}.`);
       else {
-        $("account-status").textContent = `Не удалось открыть игрока. ${error.message}`;
+        $("account-status").textContent = `Не удалось открыть игрока(включи ВПН). ${error.message}`;
         if (!configuredWorker()) $("api-settings").open = true;
       }
     } finally {
