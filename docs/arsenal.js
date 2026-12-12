@@ -89,14 +89,14 @@
       applySnapshot({ ...snapshot, battles }, warning);
       renderSaved();
     } catch (error) {
-      if (generation !== state.loadGeneration) return;
-      if (validCache) applySnapshot(cached, `Не удалось обновить(влючи ВПН): ${error.message}. Показан локальный снимок от ${formatDate(cached.fetchedAt)}.`);
-      else {
-        $("account-status").textContent = `Не удалось открыть игрока(включи ВПН). ${error.message}`;
+          if (generation !== state.loadGeneration) return;
+      if (validCache) {
+        applySnapshot(cached, "");
+        $("account-status").innerHTML = `Не удалось обновить <span style="color: #ff6b6b; font-size: 1.25rem; font-weight: 700;">(включи ВПН)</span>: ${error.message}. Показан локальный снимок от ${formatDate(cached.fetchedAt)}.`;
+      } else {
+        $("account-status").innerHTML = `Не удалось открыть игрока <span style="color: #ff6b6b; font-size: 1.25rem; font-weight: 700;">(включи ВПН)</span>. ${error.message}`;
         if (!configuredWorker()) $("api-settings").open = true;
       }
-    } finally {
-      if (generation === state.loadGeneration) { $("open-player").disabled = false; $("refresh").disabled = false; }
     }
   }
   window.openExternalPlayer = openPlayer;
