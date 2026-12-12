@@ -13,15 +13,35 @@ function element(tag, className, text) {
   return node;
 }
 
-function icon(card) {
+function icon(card, slotIndex = null) {
   const fallback = () => element("span", "card-fallback", (card.name || "Карта").slice(0, 4));
+  
+  // В profile/currentDeck эволюция работает только в первых 2 слотах (индекс 0 и 1).
+  // В battlelog API сам передает evolutionLevel только тем картам, которые реально были в слоте.
+  const canUseEvo = slotIndex === null || slotIndex < 2;
+  const evoLevel = Number(card.evolutionLevel || 0);
+
+  let rawUrl = card.iconUrls?.medium;
+  let variantClass = "";
+
+  if (canUseEvo && evoLevel === 2 && card.iconUrls?.heroMedium) {
+    rawUrl = card.iconUrls.heroMedium;
+    variantClass = " is-hero";
+  } else if (canUseEvo && evoLevel >= 1 && card.iconUrls?.evolutionMedium) {
+    rawUrl = card.iconUrls.evolutionMedium;
+    variantClass = " is-evo";
+  } else if (card.rarity === "champion") {
+    variantClass = " is-champion";
+  }
+
   let url;
-  try { url = new URL(card.iconUrls?.medium); } catch { return fallback(); }
+  try { url = new URL(rawUrl); } catch { return fallback(); }
   if (url.protocol !== "https:") return fallback();
-  const image = element("img", "card-icon");
+
+  const image = element("img", `card-icon${variantClass}`);
   image.src = url.href;
   image.alt = card.name || `Карта ${card.id}`;
-  image.title = image.alt;
+  image.title = evoLevel >= 1 ? `${image.alt} (Evo/Hero)` : image.alt;
   image.loading = "lazy";
   image.decoding = "async";
   image.referrerPolicy = "no-referrer";
@@ -29,9 +49,11 @@ function icon(card) {
   return image;
 }
 
-function cardStrip(cards) {
+function cardStrip(cards, checkSlots = false) {
   const strip = element("div", "deck-cards");
-  for (const card of cards || []) strip.append(icon(card));
+  (cards || []).forEach((card, index) => {
+    strip.append(icon(card, checkSlots ? index : null));
+  });
   return strip;
 }
 
