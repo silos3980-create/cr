@@ -100,7 +100,7 @@ function selectedMetrics(deck) {
 function renderSummary() {
   const stats = state.mode === "All" ? state.stats.summary : state.stats.modes[state.mode];
   const cards = [
-    ["Всего боёв <span class=\"inactive-warn\">(больше 30 дней неактив не выдаст данные)</span>", number.format(stats.games), "В выбранном режиме", "⚔️"],
+    ["Всего боёв <span style=\"color:#ff4d4d;font-size:1.15em;font-weight:700;\">(больше 30 дней неактив не выдаст данные)</span>", number.format(stats.games), "В выбранном режиме", "⚔️"],
     ["Винрейт", percent(stats.winRate), "Каждая победа имеет значение", "↗", true],
     ["Победы / поражения", `${number.format(stats.wins)} / ${number.format(stats.losses)}`, `Ничьих: ${number.format(stats.draws)}`, "◎"],
     ["Средние короны", stats.averageCrowns.toLocaleString("ru-RU"), "За один матч", "♛"]
