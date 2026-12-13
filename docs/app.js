@@ -100,7 +100,7 @@ function selectedMetrics(deck) {
 function renderSummary() {
   const stats = state.mode === "All" ? state.stats.summary : state.stats.modes[state.mode];
   const cards = [
-    ["Всего боёв", number.format(stats.games), "В выбранном режиме", "⚔"],
+    ["Всего боёв <span class=\"inactive-warn\">(больше 30 дней неактив не выдаст данные)</span>", number.format(stats.games), "В выбранном режиме", "⚔️"],
     ["Винрейт", percent(stats.winRate), "Каждая победа имеет значение", "↗", true],
     ["Победы / поражения", `${number.format(stats.wins)} / ${number.format(stats.losses)}`, `Ничьих: ${number.format(stats.draws)}`, "◎"],
     ["Средние короны", stats.averageCrowns.toLocaleString("ru-RU"), "За один матч", "♛"]
@@ -109,7 +109,9 @@ function renderSummary() {
     const card = element("article", `summary-card${accent ? " accent" : ""}`);
     const decorative = element("span", "summary-symbol", symbol);
     decorative.setAttribute("aria-hidden", "true");
-    card.append(element("p", "summary-label", title), element("p", "summary-number", value),
+    const label = element("p", "summary-label");
+label.innerHTML = title;
+      card.append(label, element("p", "summary-number", value),
       element("p", "summary-hint", hint), decorative);
     return card;
   }));
