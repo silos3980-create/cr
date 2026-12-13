@@ -376,7 +376,6 @@ loadAndRenderMeta();
 let lastLoadedClanTag = "";
 
 function resolveWorkerBase() {
-}
   const raw = document.body?.dataset?.workerUrl
     || window.CROWNLOG_CONFIG?.workerUrl
     || document.querySelector("[data-worker-url]")?.dataset?.workerUrl
