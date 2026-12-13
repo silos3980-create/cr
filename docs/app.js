@@ -101,6 +101,24 @@ function renderSummary() {
       element("p", "summary-hint", hint), decorative);
     return card;
   }));
+    const allTime = state.stats.summary;
+  if ($("alltime-summary")) {
+    $("alltime-battles").textContent = `${number.format(allTime.games)} боёв`;
+    const allCards = [
+      ["Всего боёв", number.format(allTime.games), "Во всех режимах", "⚔"],
+      ["Винрейт", percent(allTime.winRate), "За всё время", "♛", true],
+      ["Победы / поражения", `${number.format(allTime.wins)} / ${number.format(allTime.losses)}`, `Ничьих: ${number.format(allTime.draws)}`, "◈"],
+      ["Средние короны", allTime.averageCrowns.toLocaleString("ru-RU"), "За один матч", "♜"]
+    ];
+    $("alltime-summary").replaceChildren(...allCards.map(([title, value, hint, symbol, accent]) => {
+      const card = element("article", `summary-card${accent ? " accent" : ""}`);
+      const decorative = element("span", "summary-symbol", symbol);
+      decorative.setAttribute("aria-hidden", "true");
+      card.append(element("p", "summary-label", title), element("p", "summary-value", value),
+        element("p", "summary-hint", hint), decorative);
+      return card;
+    }));
+  }
 }
 
 function renderDecks() {
