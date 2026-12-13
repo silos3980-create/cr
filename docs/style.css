@@ -871,8 +871,8 @@ dialog::backdrop {
 /* Колода в мете строго по 4 карты в ряд */
 #meta-rows .deck-cards {
   display: grid;
-  grid-template-columns: repeat(4, 34px);
-  gap: 4px;
+  grid-template-columns: repeat(2, 28px);
+  gap: 2px;
   align-items: center;
 }
 
