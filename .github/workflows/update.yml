@@ -44,13 +44,13 @@ jobs:
         run: |
           python scripts/fetch_battles.py
           python scripts/fetch_profile.py
+          python scripts/fetch_meta.py || true
 
       - name: Commit changed JSON only
         shell: bash
         run: |
           set -euo pipefail
-          git add -- docs/data/battles.json docs/data/stats.json docs/data/profile.json
-
+         git add -- docs/data/battles.json docs/data/stats.json docs/data/profile.json docs/data/meta.json
           if git diff --cached --quiet; then
             echo "No changed data."
             exit 0
