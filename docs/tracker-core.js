@@ -52,7 +52,7 @@ window.Crownlog = (() => {
       if (!cards || !Number.isInteger(crowns) || !Number.isInteger(opponentCrowns) || Math.min(crowns, opponentCrowns) < 0) continue;
       const result = crowns > opponentCrowns ? "wins" : crowns < opponentCrowns ? "losses" : "draws";
       const id = deckId(cards), name = mode(battle);
-      if (!decks.has(id)) decks.set(id, { id, cards, lastPlayed: battle.battleTime, counts: counter(), modes: modes() });
+      if (!decks.has(id)) decks.set(id, { id, cards, supportCard: player.supportCards?.[0] || null, lastPlayed: battle.battleTime, counts: counter(), modes: modes() });
       const deck = decks.get(id);
       for (const counts of [all, byMode[name], deck.counts, deck.modes[name]]) {
         counts.games += 1; counts[result] += 1; counts.crowns += crowns;
@@ -63,7 +63,7 @@ window.Crownlog = (() => {
       player: { tag: playerTag, name: profile.name, clan: profile.clan?.name || null, trophies: profile.trophies },
       archivedBattles: battles.length, excludedBattles: battles.length - all.games, summary: metric(all),
       modes: Object.fromEntries(Object.entries(byMode).map(([name, counts]) => [name, metric(counts)])),
-      decks: [...decks.values()].map((deck) => ({ id: deck.id, cards: deck.cards, lastPlayed: deck.lastPlayed,
+      decks: [...decks.values()].map((deck) => ({ id: deck.id, cards: deck.cards, supportCard: deck.supportCard || null, lastPlayed: deck.lastPlayed,
         ...metric(deck.counts), modes: Object.fromEntries(Object.entries(deck.modes).map(([name, counts]) => [name, metric(counts)]))
       })).sort((a, b) => b.games - a.games || a.id.localeCompare(b.id)), matches };
   }
