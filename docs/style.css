@@ -808,9 +808,19 @@ dialog::backdrop {
   border-radius: 6px;
   box-shadow: 0 0 0 2px #a855f7, 0 0 10px rgba(168, 85, 247, 0.5);
 }
-
 .card-icon.is-hero,
 .card-icon.is-champion {
   border-radius: 6px;
   box-shadow: 0 0 0 2px #f59e0b, 0 0 10px rgba(245, 158, 11, 0.5);
+}
+.tower-sep {
+  align-self: center;
+  color: rgba(255, 255, 255, 0.25);
+  font-size: 14px;
+  margin: 0 2px;
+  user-select: none;
+}
+.card-icon.is-tower {
+  border-radius: 6px;
+  box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.7);
 }
