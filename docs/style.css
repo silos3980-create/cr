@@ -868,3 +868,29 @@ dialog::backdrop {
     gap: 3px;
   }
 }
+/* Колода в мете строго по 4 карты в ряд */
+#meta-rows .deck-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 34px);
+  gap: 4px;
+  align-items: center;
+}
+
+/* Прячем разделитель "|", чтобы башня встала аккуратно на 3-й ряд под первой картой */
+#meta-rows .tower-sep {
+  display: none;
+}
+
+/* Поджимаем отступы таблицы на телефоне */
+@media (max-width: 600px) {
+  #meta-rows td,
+  table th {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  #meta-rows td:nth-child(2) {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+}
