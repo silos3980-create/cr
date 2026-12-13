@@ -101,14 +101,20 @@ function renderSummary() {
       element("p", "summary-hint", hint), decorative);
     return card;
   }));
-    const allTime = state.stats.summary;
+     const p = state.profile || state.stats?.player || {};
+  const totalBattles = Number(p.battleCount || 0);
+  const totalWins = Number(p.wins || 0);
+  const totalLosses = Number(p.losses || 0);
+  const totalDraws = Math.max(0, totalBattles - totalWins - totalLosses);
+  const totalWinRate = totalBattles ? (totalWins / totalBattles) * 100 : 0;
+
   if ($("alltime-summary")) {
-    $("alltime-battles").textContent = `${number.format(allTime.games)} боёв`;
+    $("alltime-battles").textContent = `${number.format(totalBattles)} боёв`;
     const allCards = [
-      ["Всего боёв", number.format(allTime.games), "Во всех режимах", "⚔"],
-      ["Винрейт", percent(allTime.winRate), "За всё время", "♛", true],
-      ["Победы / поражения", `${number.format(allTime.wins)} / ${number.format(allTime.losses)}`, `Ничьих: ${number.format(allTime.draws)}`, "◈"],
-      ["Средние короны", allTime.averageCrowns.toLocaleString("ru-RU"), "За один матч", "♜"]
+      ["Всего боёв", number.format(totalBattles), "За всю историю аккаунта", "⚔"],
+      ["Винрейт", percent(totalWinRate), "По всем сыгранным матчам", "♛", true],
+      ["Победы / поражения", `${number.format(totalWins)} / ${number.format(totalLosses)}`, `Ничьи и 2×2: ${number.format(totalDraws)}`, "◈"],
+      ["Победы на 3 короны", number.format(p.threeCrownWins || 0), "За всё время", "♜"]
     ];
     $("alltime-summary").replaceChildren(...allCards.map(([title, value, hint, symbol, accent]) => {
       const card = element("article", `summary-card${accent ? " accent" : ""}`);
@@ -118,7 +124,7 @@ function renderSummary() {
         element("p", "summary-hint", hint), decorative);
       return card;
     }));
-  }
+  } 
 }
 
 function renderDecks() {
