@@ -836,3 +836,12 @@ dialog::backdrop {
     height: 34px;
   }
 }
+.meta-copy-btn {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 13px;
+  min-width: max-content;
+}
