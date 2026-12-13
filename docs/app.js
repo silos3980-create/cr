@@ -315,4 +315,50 @@ $("deck-dialog").addEventListener("click", (event) => {
 });
 $("more-matches").addEventListener("click", () => { state.limit += 20; renderMatches(deckMatches()); });
 loadData();
+function buildDeckDeepLink(deck) {
+  const ids = (deck.cards || []).map((c) => c.id).join(";");
+  const tt = deck.supportCard?.id ? `&tt=${deck.supportCard.id}` : "";
+    return `https://clashroyale.com{ids}${tt}`;
+}
 
+async function loadAndRenderMeta() {
+  const tbody = $("meta-rows");
+  if (!tbody) return;
+  try {
+    const res = await fetch(`data/meta.json?v=${Date.now()}`);
+    if (!res.ok) return;
+    const meta = await res.json();
+    const decks = meta.decks || [];
+
+    if ($("meta-count")) $("meta-count").textContent = `${decks.length} колод`;
+    if ($("meta-subtitle") && meta.analyzedMatches) {
+      $("meta-subtitle").textContent = `Собрано по ${number.format(meta.analyzedMatches)} матчам из Топ-${meta.sampledPlayers || 200} мира.`;
+    }
+
+    tbody.replaceChildren(...decks.map((deck) => {
+      const tr = element("tr");
+
+      const tdCards = element("td");
+      tdCards.append(cardStrip(deck.cards, deck.supportCard));
+
+      const tdGames = element("td", "", number.format(deck.games));
+      const tdRecord = element("td", "", `${deck.wins} / ${deck.losses} / ${deck.draws}`);
+      const tdWr = element("td", "winrate-cell", percent(deck.winRate));
+
+      const tdCopy = element("td");
+      const link = element("a", "button");
+      link.href = buildDeckDeepLink(deck);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "В игру";
+      tdCopy.append(link);
+
+      tr.append(tdCards, tdGames, tdRecord, tdWr, tdCopy);
+      return tr;
+    }));
+  } catch (err) {
+    console.warn("Meta load skipped:", err);
+  }
+}
+
+loadAndRenderMeta();
