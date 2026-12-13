@@ -60,7 +60,8 @@ window.Crownlog = (() => {
       matches.push({ battleTime: battle.battleTime, deckId: id, mode: name, result, crowns, opponentCrowns });
     }
     return { schemaVersion: 1, updatedAt: fetchedAt,
-      player: { tag: playerTag, name: profile.name, clan: profile.clan?.name || null, trophies: profile.trophies },
+      player: { tag: playerTag, name: profile.name, clan: profile.clan?.name || null, trophies: profile.trophies,
+        battleCount: profile.battleCount || 0, wins: profile.wins || 0, losses: profile.losses || 0, threeCrownWins: profile.threeCrownWins || 0 },
       archivedBattles: battles.length, excludedBattles: battles.length - all.games, summary: metric(all),
       modes: Object.fromEntries(Object.entries(byMode).map(([name, counts]) => [name, metric(counts)])),
       decks: [...decks.values()].map((deck) => ({ id: deck.id, cards: deck.cards, supportCard: deck.supportCard || null, lastPlayed: deck.lastPlayed,
