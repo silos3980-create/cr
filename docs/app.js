@@ -387,7 +387,7 @@ async function loadAndRenderClan() {
   const section = $("clan-section");
   if (!section) return;
 
-    const clanTag = state.profile?.clan?.tag || state.stats?.player?.clan?.tag || state.stats?.player?.clanTag || "";
+  const clanTag = state.profile?.clan?.tag || state.stats?.player?.clanTag || "";
   if (!clanTag) {
     section.style.display = "none";
     lastLoadedClanTag = "";
