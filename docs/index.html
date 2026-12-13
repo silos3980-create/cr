@@ -71,7 +71,16 @@
       <details class="collection-details"><summary>Показать мои карты <span id="ready-count"></span></summary><label class="search-label" for="card-search">Поиск карты<input type="search" id="card-search" placeholder="Название карты из API"></label><label class="checkbox-label"><input type="checkbox" id="only-upgraded"> Только от выбранного уровня</label><div id="collection-grid" class="collection-grid"></div></details>
       <div id="suggested-decks" class="suggested-grid"></div><p id="suggested-empty" class="muted arsenal-status" hidden>Подходящих вариантов пока нет. Снизь порог уровня или разреши больше недокачанных карт.</p>
       <button type="button" class="button arsenal-more" id="more-suggestions" hidden>Показать ещё колоды</button>
-      <p class="muted arsenal-status">Подбор сравнивает 8 обычных карт. Эволюции, герои, башенные бойцы и доступные слоты отдельно не проверяются. «Готово» означает только наличие и уровень этих восьми карт.</p>
+    </section>
+        <section class="panel" aria-labelledby="alltime-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">СВОДКА ПРОФИЛЯ</p>
+          <h2 id="alltime-title">Итоги за всё время</h2>
+        </div>
+        <span class="count" id="alltime-battles">0 боёв</span>
+      </div>
+      <div id="alltime-summary" class="detail-summary"></div>
     </section>
     <aside class="footnote"><span aria-hidden="true">ⓘ</span> Винрейт = победы / все игры, включая ничьи. В статистике — матчи 1×1 с колодой из 8 карт. <span id="excluded-note"></span></aside>
     <footer><span class="brand-footer">crownlog<span>.</span></span><span>Меньше догадок. Больше побед.</span><span>Неофициальный фан-проект · не связан с Supercell</span></footer>
