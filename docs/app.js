@@ -376,6 +376,8 @@ loadAndRenderMeta();
 let lastLoadedClanTag = "";
 
 function resolveWorkerBase() {
+  return "https://crownlog-api.silos3980.workers.dev";
+}
   const raw = document.body?.dataset?.workerUrl
     || window.CROWNLOG_CONFIG?.workerUrl
     || document.querySelector("[data-worker-url]")?.dataset?.workerUrl
