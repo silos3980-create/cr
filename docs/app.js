@@ -373,3 +373,76 @@ async function loadAndRenderMeta() {
 }
 
 loadAndRenderMeta();
+let lastLoadedClanTag = "";
+
+function resolveWorkerBase() {
+  const raw = document.body?.dataset?.workerUrl
+    || window.CROWNLOG_CONFIG?.workerUrl
+    || document.querySelector("[data-worker-url]")?.dataset?.workerUrl
+    || "";
+  return raw.replace(/\/api\/player\/?$/, "").replace(/\/$/, "");
+}
+
+async function loadAndRenderClan() {
+  const section = $("clan-section");
+  if (!section) return;
+
+  const clanTag = state.profile?.clan?.tag || state.stats?.player?.clanTag || "";
+  if (!clanTag) {
+    section.style.display = "none";
+    lastLoadedClanTag = "";
+    return;
+  }
+
+  const workerBase = resolveWorkerBase();
+  if (!workerBase) return;
+
+  section.style.display = "";
+  if (clanTag === lastLoadedClanTag) return;
+  lastLoadedClanTag = clanTag;
+
+  try {
+    const res = await fetch(`${workerBase}/api/clan?tag=${encodeURIComponent(clanTag)}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const { clan, riverRace } = data;
+
+    if ($("clan-tag-eyebrow")) $("clan-tag-eyebrow").textContent = `${clan.tag} • ${clan.members}/50 участников`;
+    if ($("clan-title")) $("clan-title").textContent = clan.name || "Клан";
+    if ($("clan-war-trophies")) $("clan-war-trophies").textContent = `${number.format(clan.clanWarTrophies || 0)} 🏆 КВ`;
+
+    const participants = [...(riverRace?.clan?.participants || [])].sort((a, b) => (b.fame || 0) - (a.fame || 0));
+    const isWarDay = riverRace?.periodType === "warDay";
+
+    if ($("clan-subtitle")) {
+      const stage = isWarDay ? `Боевой день ${(riverRace.periodIndex || 0) + 1}` : "Тренировочные дни";
+      const fameTotal = number.format(riverRace?.clan?.fame || 0);
+      $("clan-subtitle").textContent = riverRace
+        ? `${stage} • Слава клана: ${fameTotal} • Донаты/нед: ${number.format(clan.donationsPerWeek || 0)}`
+        : `Очки клана: ${number.format(clan.clanScore || 0)} • Донаты/нед: ${number.format(clan.donationsPerWeek || 0)}`;
+    }
+
+    const tbody = $("clan-rows");
+    if (tbody) {
+      tbody.replaceChildren(...participants.map((m) => {
+        const tr = element("tr");
+        const usedToday = Number(m.decksUsedToday || 0);
+        const tdName = element("td", "", m.name || m.tag);
+        const tdFame = element("td", "winrate-cell", number.format(m.fame || 0));
+        const tdDecks = element("td", "", `${usedToday} / 4`);
+        if (isWarDay && usedToday < 4) {
+          tdDecks.style.color = "#ff4d4d";
+          tdDecks.style.fontWeight = "700";
+        }
+        tr.append(tdName, tdFame, tdDecks);
+        return tr;
+      }));
+    }
+  } catch (err) {
+    console.warn("Clan load failed:", err);
+    if ($("clan-subtitle")) $("clan-subtitle").textContent = "Не удалось загрузить данные клана и КВ.";
+  }
+}
+
+window.addEventListener("crownlog:data", loadAndRenderClan);
+loadAndRenderClan();
