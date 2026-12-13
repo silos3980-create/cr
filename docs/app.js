@@ -18,7 +18,8 @@ function icon(card, slotIndex = null, isTower = false) {
   const canUseEvo = slotIndex === null || slotIndex < 2;
   const evoLevel = Number(card.evolutionLevel || 0);
 
-  let rawUrl = card.iconUrls?.medium;
+  const queenUrl = "https://clashroyale.com";
+  let rawUrl = card.id === 26000072 ? (card.iconUrls?.medium || queenUrl) : card.iconUrls?.medium;
   let variantClass = isTower ? " is-tower" : "";
 
   if (!isTower) {
@@ -44,7 +45,14 @@ function icon(card, slotIndex = null, isTower = false) {
   image.loading = "lazy";
   image.decoding = "async";
   image.referrerPolicy = "no-referrer";
-  image.addEventListener("error", () => image.replaceWith(fallback()), { once: true });
+   image.addEventListener("error", () => {
+    const safeUrl = card.id === 26000072 ? queenUrl : card.iconUrls?.medium;
+    if (safeUrl && image.src !== safeUrl) {
+      image.src = safeUrl;
+      return;
+    }
+    image.replaceWith(fallback());
+  }, { once: true }); 
   return image;
 }
 
