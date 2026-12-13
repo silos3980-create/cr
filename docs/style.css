@@ -845,3 +845,26 @@ dialog::backdrop {
   font-size: 13px;
   min-width: max-content;
 }
+.meta-copy-btn {
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  #meta-rows td,
+  table th {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  /* Чтобы В / П / Н не переносились на 3 строки */
+  #meta-rows td:nth-child(3) {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  /* Убираем лишний перенос башни на 3-ю строку */
+  .deck-cards {
+    max-width: 145px;
+    gap: 3px;
+  }
+}
