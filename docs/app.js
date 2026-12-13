@@ -13,25 +13,24 @@ function element(tag, className, text) {
   return node;
 }
 
-function icon(card, slotIndex = null) {
+function icon(card, slotIndex = null, isTower = false) {
   const fallback = () => element("span", "card-fallback", (card.name || "Карта").slice(0, 4));
-  
-  // В profile/currentDeck эволюция работает только в первых 2 слотах (индекс 0 и 1).
-  // В battlelog API сам передает evolutionLevel только тем картам, которые реально были в слоте.
   const canUseEvo = slotIndex === null || slotIndex < 2;
   const evoLevel = Number(card.evolutionLevel || 0);
 
   let rawUrl = card.iconUrls?.medium;
-  let variantClass = "";
+  let variantClass = isTower ? " is-tower" : "";
 
-  if (canUseEvo && evoLevel === 2 && card.iconUrls?.heroMedium) {
-    rawUrl = card.iconUrls.heroMedium;
-    variantClass = " is-hero";
-  } else if (canUseEvo && evoLevel >= 1 && card.iconUrls?.evolutionMedium) {
-    rawUrl = card.iconUrls.evolutionMedium;
-    variantClass = " is-evo";
-  } else if (card.rarity === "champion") {
-    variantClass = " is-champion";
+  if (!isTower) {
+    if (canUseEvo && evoLevel === 2 && card.iconUrls?.heroMedium) {
+      rawUrl = card.iconUrls.heroMedium;
+      variantClass = " is-hero";
+    } else if (canUseEvo && evoLevel >= 1 && card.iconUrls?.evolutionMedium) {
+      rawUrl = card.iconUrls.evolutionMedium;
+      variantClass = " is-evo";
+    } else if (card.rarity === "champion") {
+      variantClass = " is-champion";
+    }
   }
 
   let url;
@@ -41,7 +40,7 @@ function icon(card, slotIndex = null) {
   const image = element("img", `card-icon${variantClass}`);
   image.src = url.href;
   image.alt = card.name || `Карта ${card.id}`;
-  image.title = evoLevel >= 1 ? `${image.alt} (Evo/Hero)` : image.alt;
+  image.title = isTower ? `Башня: ${image.alt}` : (evoLevel >= 1 ? `${image.alt} (Evo/Hero)` : image.alt);
   image.loading = "lazy";
   image.decoding = "async";
   image.referrerPolicy = "no-referrer";
@@ -49,11 +48,14 @@ function icon(card, slotIndex = null) {
   return image;
 }
 
-function cardStrip(cards, checkSlots = false) {
+function cardStrip(cards, supportCard = null, checkSlots = false) {
   const strip = element("div", "deck-cards");
   (cards || []).forEach((card, index) => {
-    strip.append(icon(card, checkSlots ? index : null));
+    strip.append(icon(card, checkSlots ? index : null, false));
   });
+  if (supportCard && supportCard.iconUrls?.medium) {
+    strip.append(element("span", "tower-sep", "|"), icon(supportCard, null, true));
+  }
   return strip;
 }
 
