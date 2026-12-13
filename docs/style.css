@@ -862,24 +862,37 @@ dialog::backdrop {
     font-size: 11px;
   }
 
-  /* Убираем лишний перенос башни на 3-ю строку */
-  .deck-cards {
-    max-width: 145px;
-    gap: 3px;
-  }
+ /* На ПК: карты ровно по 4 в ряд */
+#meta-rows td:first-child {
+  width: 170px;
+  min-width: 170px;
 }
-/* Колода в мете строго по 4 карты в ряд */
+
 #meta-rows .deck-cards {
-  display: grid;
-  grid-template-columns: repeat(2, 28px);
-  gap: 2px;
+  display: grid !important;
+  grid-template-columns: repeat(4, 36px) !important;
+  gap: 4px !important;
+  width: max-content !important;
   align-items: center;
 }
 
-/* Прячем разделитель "|", чтобы башня встала аккуратно на 3-й ряд под первой картой */
 #meta-rows .tower-sep {
-  display: none;
+  display: none !important;
 }
+
+/* На телефоне: плотнее (28px и gap 2px) */
+@media (max-width: 768px) {
+  #meta-rows td:first-child {
+    width: auto;
+    min-width: 0;
+  }
+
+  #meta-rows .deck-cards {
+    grid-template-columns: repeat(4, 28px) !important;
+    gap: 2px !important;
+  }
+}
+
 
 /* Поджимаем отступы таблицы на телефоне */
 @media (max-width: 600px) {
