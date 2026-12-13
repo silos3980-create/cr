@@ -945,3 +945,11 @@ dialog::backdrop {
     max-width: none !important;
   }
 }
+.summary-label .inactive-warn,
+.inactive-warn {
+  color: #ff4d4d !important;
+  font-size: 1.15em !important;
+  font-weight: 700 !important;
+  display: inline-block;
+  margin-top: 2px;
+}
