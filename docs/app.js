@@ -119,7 +119,7 @@ function renderDecks() {
     const open = element("button", "deck-open");
     open.type = "button";
     open.setAttribute("aria-label", `Открыть колоду: ${deck.cards.map((card) => card.name).join(", ")}`);
-    open.append(cardStrip(deck.cards), element("p", "deck-caption", `Последняя игра · ${battleDate(lastPlayedInMode(deck))}`));
+    open.append(cardStrip(deck.cards, deck.supportCard), element("p", "deck-caption", `Последняя игра · ${battleDate(lastPlayedInMode(deck))}`));
     open.addEventListener("click", () => openDeck(deck));
     cardsCell.append(open);
     const result = element("td", "results");
@@ -161,7 +161,7 @@ function renderMatches(matches) {
       element("strong", "", `${match.crowns} : ${match.opponentCrowns}`));
     const resultClass = match.result === "wins" ? "win-text" : match.result === "losses" ? "loss-text" : "muted";
     entry.append(heading, element("span", `outcome ${resultClass}`, labels[match.result]),
-      element("p", "muted small", `${battleDate(match.battleTime)} · ${match.mode}`), cardStrip(enemy.cards));
+            element("p", "muted small", `${battleDate(match.battleTime)} · ${match.mode}`), cardStrip(enemy.cards, enemy.supportCards?.[0]));
     return entry;
   }));
   $("more-matches").hidden = matches.length <= state.limit;
@@ -199,7 +199,11 @@ function openDeck(deck) {
   state.deck = deck;
   state.limit = 20;
   $("detail-mode").textContent = state.mode === "All" ? "ВСЕ РЕЖИМЫ" : state.mode.toUpperCase();
-  $("detail-cards").replaceChildren(...deck.cards.map(icon))
+    const detailNodes = deck.cards.map((card, index) => icon(card, index, false));
+  if (deck.supportCard?.iconUrls?.medium) {
+    detailNodes.push(element("span", "tower-sep", "|"), icon(deck.supportCard, null, true));
+  }
+  $("detail-cards").replaceChildren(...detailNodes);
   const stats = selectedMetrics(deck);
   $("detail-summary").textContent = `${stats.games} игр · ${stats.wins} побед · ${stats.losses} поражений · ${stats.draws} ничьих · Винрейт ${percent(stats.winRate)} · Средние короны ${stats.averageCrowns}`;
   const matches = deckMatches();
