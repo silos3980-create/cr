@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-12T09:54:59Z",
+  "fetchedAt": "2026-12-13T03:50:54Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -122,7 +122,7 @@
         "maxLevel": 14,
         "maxEvolutionLevel": 3,
         "rarity": "rare",
-        "count": 875,
+        "count": 882,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/Tex1C48UTq9FKtAX-3tzG0FJmc9jzncUZG3bb5Vf-Ds.png",
@@ -151,7 +151,7 @@
         "level": 13,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 20788,
+        "count": 20780,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/FSDFotjaXidI4ku_WFpVCTWS1hKGnFh1sxX0lxM43_E.png"
@@ -410,7 +410,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 5996,
+        "count": 6036,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -553,7 +553,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 6855,
+        "count": 6889,
         "elixirCost": 7,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/jcNyYGUiXXNz3kuz8NBkHNKNREQKraXlb_Ts7rhCIdM.png",
@@ -1680,10 +1680,10 @@
       {
         "name": "Minion Giant",
         "id": 26000107,
-        "level": 11,
+        "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 786,
+        "count": 35,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/VRjL0yVLzrnoe-IBh2l2fDHDok0L-UoM9cG-X_8xbMk.png"
