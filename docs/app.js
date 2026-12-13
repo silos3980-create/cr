@@ -376,7 +376,6 @@ loadAndRenderMeta();
 let lastLoadedClanTag = "";
 
 function resolveWorkerBase() {
-  return "https://crownlog-api.silos3980.workers.dev";
 }
   const raw = document.body?.dataset?.workerUrl
     || window.CROWNLOG_CONFIG?.workerUrl
@@ -389,7 +388,7 @@ async function loadAndRenderClan() {
   const section = $("clan-section");
   if (!section) return;
 
-  const clanTag = state.profile?.clan?.tag || state.stats?.player?.clanTag || "";
+    const clanTag = state.profile?.clan?.tag || state.stats?.player?.clan?.tag || state.stats?.player?.clanTag || "";
   if (!clanTag) {
     section.style.display = "none";
     lastLoadedClanTag = "";
