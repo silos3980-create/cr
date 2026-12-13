@@ -1,0 +1,5 @@
+# Crownlog is a static site (plain HTML/CSS/JS) that lives in docs/.
+# There is no build step: Netlify publishes the folder as-is.
+[build]
+  publish = "docs"
+  command = ""
