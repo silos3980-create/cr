@@ -894,3 +894,20 @@ dialog::backdrop {
     font-size: 11px;
   }
 }
+@media (max-width: 768px) {
+  /* Убираем внутренний скролл и обрезку высоты у карточек статистики */
+  section,
+  .panel,
+  .card,
+  .summary-grid,
+  .stats-grid {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Делаем нормальный визуальный разрыв между «Итоги за всё время» и «Глобальная мета» */
+  section + section {
+    margin-top: 24px !important;
+  }
+}
