@@ -447,3 +447,87 @@ async function loadAndRenderClan() {
 
 window.addEventListener("crownlog:data", loadAndRenderClan);
 loadAndRenderClan();
+// === ПОДЕЛИТЬСЯ ПРОФИЛЕМ И ОТКРЫТИЕ ПО ССЫЛКЕ (?tag=...) ===
+function initProfileSharing() {
+  const tagEl = $("player-tag");
+  if (!tagEl || $("share-profile-btn")) return;
+
+  // Создаём аккуратную кнопку рядом с тегом игрока
+  const shareBtn = element("button", "button share-profile-btn", "🔗 Поделиться");
+  shareBtn.id = "share-profile-btn";
+  shareBtn.type = "button";
+  shareBtn.style.marginLeft = "8px";
+  shareBtn.style.padding = "4px 10px";
+  shareBtn.style.fontSize = "12px";
+  shareBtn.style.cursor = "pointer";
+
+  shareBtn.addEventListener("click", async () => {
+    const rawTag = state.externalTag || state.stats?.player?.tag || tagEl.textContent || "";
+    const cleanTag = rawTag.replace(/^#/, "").trim().toUpperCase();
+    const url = new URL(window.location.href);
+
+    if (cleanTag && !cleanTag.includes("НЕ НАСТРОЕН")) {
+      url.searchParams.set("tag", cleanTag);
+    } else {
+      url.searchParams.delete("tag");
+    }
+
+    const shareUrl = url.toString();
+
+    // На мобилках откроет системное меню «Поделиться» (Telegram, WhatsApp и др.)
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `Crownlog — ${$("player-name")?.textContent || "Профиль"} (#${cleanTag})`,
+          url: shareUrl
+        });
+        return;
+      } catch (err) {
+        if (err.name === "AbortError") return;
+      }
+    }
+
+    // На ПК или при отказе — копируем ссылку в буфер обмена
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      const oldText = shareBtn.textContent;
+      shareBtn.textContent = "✓ Скопировано!";
+      setTimeout(() => { shareBtn.textContent = oldText; }, 2000);
+    } catch {
+      prompt("Скопируй ссылку на профиль:", shareUrl);
+    }
+  });
+
+  tagEl.insertAdjacentElement("afterend", shareBtn);
+
+  // Синхронизируем ?tag= в адресной строке при смене игрока
+  window.addEventListener("crownlog:data", () => {
+    const activeTag = (state.externalTag || state.stats?.player?.tag || "").replace(/^#/, "").trim().toUpperCase();
+    const currentUrl = new URL(window.location.href);
+    if (state.externalTag && activeTag) {
+      currentUrl.searchParams.set("tag", activeTag);
+      history.replaceState(null, "", currentUrl.toString());
+    } else if (!state.externalTag && currentUrl.searchParams.has("tag")) {
+      currentUrl.searchParams.delete("tag");
+      history.replaceState(null, "", currentUrl.toString());
+    }
+  });
+
+  // Если перешли по ссылке с ?tag=..., автоматически открываем этот профиль
+  const sharedTag = new URLSearchParams(window.location.search).get("tag");
+  if (sharedTag) {
+    const formatted = `#${sharedTag.replace(/^#/, "").trim().toUpperCase()}`;
+    let attempts = 0;
+    const tryOpen = setInterval(() => {
+      attempts += 1;
+      if (typeof window.openExternalPlayer === "function") {
+        clearInterval(tryOpen);
+        window.openExternalPlayer(formatted);
+      } else if (attempts > 30) {
+        clearInterval(tryOpen);
+      }
+    }, 100);
+  }
+}
+
+initProfileSharing();
