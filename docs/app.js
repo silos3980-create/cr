@@ -326,7 +326,7 @@ loadData();
 function buildDeckDeepLink(deck) {
   const ids = (deck.cards || []).map((c) => c.id).join(";");
   const tt = deck.supportCard?.id ? `&tt=${deck.supportCard.id}` : "";
-  return `https://clashroyale.com{ids}${tt}`;
+    return `clashroyale://copyDeck?deck=${ids}${tt}`;
 }
 
 async function loadAndRenderMeta() {
@@ -356,8 +356,6 @@ async function loadAndRenderMeta() {
       const tdCopy = element("td");
       const link = element("a", "button meta-copy-btn");
       link.href = buildDeckDeepLink(deck);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
       link.textContent = "В игру";
       tdCopy.append(link);
 
