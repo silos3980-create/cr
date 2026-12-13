@@ -116,9 +116,20 @@ def deck_cards(player: dict) -> list | None:
         return None
     return sorted(cards, key=lambda c: c["id"])
 
-
 def public_card(card: dict) -> dict:
-    return {key: card[key] for key in ("id", "name", "iconUrls", "elixirCost") if key in card}
+    return {
+        key: card[key]
+        for key in ("id", "name", "iconUrls", "elixirCost", "evolutionLevel", "rarity")
+        if key in card
+    }
+
+
+def deck_support_card(player: dict) -> dict | None:
+    support = player.get("supportCards") or []
+    if isinstance(support, list) and support and isinstance(support[0], dict):
+        return public_card(support[0])
+    return None
+
 
 
 def counter() -> dict:
@@ -166,7 +177,8 @@ def build_stats(battles: list, tag: str, updated_at: str | None = None) -> dict:
         deck_id = "-".join(str(card["id"]) for card in cards)
         if deck_id not in decks:
             decks[deck_id] = {
-                "id": deck_id, "cards": [public_card(card) for card in cards],
+                               "id": deck_id, "cards": [public_card(card) for card in cards],
+                "supportCard": deck_support_card(player),
                 "lastPlayed": battle["battleTime"], "counts": counter(),
                 "modeCounts": {name: counter() for name in MODES},
             }
