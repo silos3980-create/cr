@@ -349,7 +349,6 @@ async function loadAndRenderMeta() {
       const tdCards = element("td");
       tdCards.append(cardStrip(deck.cards, deck.supportCard));
 
-      const tdGames = element("td", "", number.format(deck.games));
       const tdRecord = element("td", "", `${deck.wins} / ${deck.losses} / ${deck.draws}`);
       const tdWr = element("td", "winrate-cell", percent(deck.winRate));
 
@@ -359,7 +358,7 @@ async function loadAndRenderMeta() {
       link.textContent = "В игру";
       tdCopy.append(link);
 
-      tr.append(tdCards, tdGames, tdRecord, tdWr, tdCopy);
+      tr.append(tdCards, tdRecord, tdWr, tdCopy);
       return tr;
     }));
   } catch (err) {
