@@ -924,3 +924,24 @@ dialog::backdrop {
     margin-top: 24px !important;
   }
 }
+/* Жёстко задаём ширину первой колонки на ПК, чтобы влезли 4 карты в ряд */
+@media (min-width: 769px) {
+  table:has(#meta-rows) {
+    table-layout: auto !important;
+  }
+
+  table:has(#meta-rows) th:first-child,
+  #meta-rows td:first-child {
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: none !important;
+  }
+
+  #meta-rows .deck-cards {
+    display: grid !important;
+    grid-template-columns: repeat(4, 36px) !important;
+    gap: 4px !important;
+    width: max-content !important;
+    max-width: none !important;
+  }
+}
