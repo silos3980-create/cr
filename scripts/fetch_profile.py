@@ -16,7 +16,7 @@ def main():
     raw = fetch_api_json(token, tag)
     if not isinstance(raw, dict) or raw.get("tag", "").upper() != tag or not isinstance(raw.get("cards"), list):
         raise ValueError("API returned invalid player profile; snapshot was not changed.")
-       fields = (
+    fields = (
         "tag",
         "name",
         "trophies",
