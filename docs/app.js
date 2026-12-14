@@ -285,6 +285,7 @@ function render() {
   $("excluded-note").textContent = stats.excludedBattles ? `Не учтено: ${stats.excludedBattles}.` : "";
   renderSummary();
   renderDecks();
+  updateClanSection();
 }
 
 async function loadData() {
@@ -556,3 +557,59 @@ function initProfileSharing() {
 }
 
 initProfileSharing();
+let lastClanTag = "";
+
+async function updateClanSection() {
+  const section = $("clan-section");
+  if (!section) return;
+
+  const clanTag = state.profile?.clan?.tag;
+  if (!clanTag) {
+    lastClanTag = "";
+    section.style.display = "none";
+    return;
+  }
+
+  let worker = "";
+  try { worker = JSON.parse(localStorage.getItem("crownlog.v2.worker")) || ""; } catch {}
+  if (!worker) worker = window.CROWNLOG_CONFIG?.workerUrl || "";
+  if (!worker || clanTag === lastClanTag) return;
+
+  lastClanTag = clanTag;
+  try {
+    const res = await fetch(`${worker.replace(/\/$/, "")}/api/clan?tag=${encodeURIComponent(clanTag)}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const c = data.clan;
+    const rr = data.riverRace;
+
+    $("clan-tag-eyebrow").textContent = `${c.tag} · ${c.members}/50 участников`;
+    $("clan-title").textContent = c.name;
+    $("clan-war-trophies").textContent = `${number.format(c.clanWarTrophies || 0)} 🏆 КВ`;
+
+    const myClan = rr?.clans?.find((item) => item.tag === c.tag) || rr?.clan;
+    const day = rr ? `Боевой день ${(rr.periodIndex || 0) + 1}` : "Речная гонка неактивна";
+    const fame = myClan ? ` · Слава клана: ${number.format(myClan.fame || 0)}` : "";
+    const donations = ` · Донаты/нед: ${number.format(c.donationsPerWeek || 0)}`;
+    $("clan-subtitle").textContent = `${day}${fame}${donations}`;
+
+    const participants = (rr?.clan?.participants || [])
+      .slice()
+      .sort((a, b) => (b.fame || 0) - (a.fame || 0));
+
+    const rows = participants.map((p) => {
+      const tr = element("tr");
+      tr.append(
+        element("td", "", p.name || "—"),
+        element("td", "", number.format(p.fame || 0)),
+        element("td", "", `${p.decksUsedToday || 0}/4`)
+      );
+      return tr;
+    });
+    $("clan-rows").replaceChildren(...rows);
+    section.style.display = "";
+  } catch {
+    lastClanTag = "";
+    section.style.display = "none";
+  }
+}
