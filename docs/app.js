@@ -5,6 +5,26 @@ const state = { stats: null, battles: new Map(), mode: "All", sort: "games", dec
 const number = new Intl.NumberFormat("ru-RU");
 const percent = (value) => `${Number(value || 0).toLocaleString("ru-RU", { maximumFractionDigits: 1 })}%`;
 const labels = { wins: "ПОБЕДА", losses: "ПОРАЖЕНИЕ", draws: "НИЧЬЯ" };
+const POL_LEAGUES = {
+  1: "Мастер I",
+  2: "Мастер II",
+  3: "Мастер III",
+  4: "Чемпион",
+  5: "Великий чемпион",
+  6: "Королевский чемпион",
+  7: "Абсолютный чемпион"
+};
+
+function formatRanked(pol) {
+  if (!pol || !pol.leagueNumber) return "";
+  const league = POL_LEAGUES[pol.leagueNumber] || `Лига ${pol.leagueNumber}`;
+  if (pol.leagueNumber === 10) {
+    const trophies = pol.trophies ? ` (${number.format(pol.trophies)})` : "";
+    const rank = pol.rank ? ` · Топ #${number.format(pol.rank)}` : "";
+    return ` · ⚔️ ${league}${trophies}${rank}`;
+  }
+  return ` · ⚔️ ${league}`;
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -255,7 +275,11 @@ function render() {
   $("player-name").textContent = stats.player.name || "Твой следующий рекорд";
   $("player-tag").textContent = stats.player.tag || "Тег ещё не настроен";
   $("player-clan").textContent = stats.player.clan ? ` · ${stats.player.clan}` : "";
-  $("player-trophies").textContent = Number.isFinite(stats.player.trophies) ? `♜ ${number.format(stats.player.trophies)} трофеев` : `♜ ${Number.isFinite(stats.player.startingTrophies) ? number.format(stats.player.startingTrophies) : "—"} трофеев перед последним боем`;
+    const baseTrophies = Number.isFinite(stats.player.trophies)
+    ? `♜ ${number.format(stats.player.trophies)} трофеев`
+    : `♜ ${Number.isFinite(stats.player.startingTrophies) ? number.format(stats.player.startingTrophies) : "—"} трофеев перед последним боем`;
+  const polData = state.profile?.currentPathOfLegendSeasonResult || stats.player.ranked;
+  $("player-trophies").textContent = `${baseTrophies}${formatRanked(polData)}`;
   $("updated-at").textContent = stats.updatedAt ? `Данные обновлены ${formatDate(stats.updatedAt)}` : "Ожидаем первый сбор";
   $("archive-note").textContent = `В архиве ${number.format(stats.archivedBattles)} боёв`;
   $("excluded-note").textContent = stats.excludedBattles ? `Не учтено: ${stats.excludedBattles}.` : "";
@@ -291,13 +315,14 @@ async function loadData() {
     if ($("deck-dialog").open) $("deck-dialog").close();
     render();
     window.dispatchEvent(new Event("crownlog:data"));
-    fetchJSON("data/profile.json").then((snapshot) => {
+      fetchJSON("data/profile.json").then((snapshot) => {
       if (generation === state.loadGeneration && snapshot.player?.tag === stats.player.tag) {
         state.profile = snapshot.player;
         state.profileFetchedAt = snapshot.fetchedAt;
+        render();
         window.dispatchEvent(new Event("crownlog:data"));
       }
-    }).catch(() => { /* Older deployments may not contain a collection snapshot yet. */ });
+    }).catch(() => { /* Older deployments may not contain a collection snapshot yet. */ }); 
     $("status").textContent = stats.archivedBattles ? "● Архив загружен · сбор по расписанию каждые 10 минут" :
       "Пока нет данных. Настрой секреты и запусти workflow — инструкция в README.";
   } catch (error) {
