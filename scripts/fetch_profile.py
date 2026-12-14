@@ -16,7 +16,18 @@ def main():
     raw = fetch_api_json(token, tag)
     if not isinstance(raw, dict) or raw.get("tag", "").upper() != tag or not isinstance(raw.get("cards"), list):
         raise ValueError("API returned invalid player profile; snapshot was not changed.")
-    fields = ("tag", "name", "trophies", "bestTrophies", "expLevel", "clan", "cards", "currentDeck", "currentDeckSupportCards")
+       fields = (
+        "tag",
+        "name",
+        "trophies",
+        "bestTrophies",
+        "expLevel",
+        "clan",
+        "cards",
+        "currentDeck",
+        "currentDeckSupportCards",
+        "currentPathOfLegendSeasonResult",
+    )
     player = {key: raw[key] for key in fields if key in raw}
     path = DATA_DIR / "profile.json"
     previous = read_json(path, {})
