@@ -144,5 +144,72 @@
     <div class="detail-columns"><section><h3>Последние матчи</h3><div id="matches"></div><button class="button" id="more-matches" type="button" hidden>Показать ещё</button></section><section><h3>Против карт соперника</h3><p class="muted small">Одна встреча на карту за матч. Маленькая выборка не показывает силу карты.</p><div id="matchups"></div></section></div>
   </dialog>
   <noscript><p class="noscript">Для отображения статистики включи JavaScript.</p></noscript>
+    <script>
+    (() => {
+      let lastClanTag = "";
+
+      function getWorkerUrl() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("crownlog.v2.worker"));
+          if (saved) return saved;
+        } catch {}
+        return window.CROWNLOG_CONFIG?.workerUrl || "";
+      }
+
+      async function loadClan() {
+        const clanTag = window.state?.profile?.clan?.tag;
+        const section = document.getElementById("clan-section");
+        if (!section) return;
+
+        if (!clanTag) {
+          lastClanTag = "";
+          section.style.display = "none";
+          return;
+        }
+
+        const worker = getWorkerUrl();
+        if (!worker || clanTag === lastClanTag) return;
+        lastClanTag = clanTag;
+
+        try {
+          const res = await fetch(`${worker.replace(/\/$/, "")}/api/clan?tag=${encodeURIComponent(clanTag)}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const c = data.clan;
+          const rr = data.riverRace;
+
+          document.getElementById("clan-tag-eyebrow").textContent = `${c.tag} · ${c.members}/50 участников`;
+          document.getElementById("clan-title").textContent = c.name;
+          document.getElementById("clan-war-trophies").textContent = `${c.clanWarTrophies} 🏆 КВ`;
+
+          const myClan = rr?.clans?.find((item) => item.tag === c.tag) || rr?.clan;
+          const day = rr ? `Боевой день ${(rr.periodIndex || 0) + 1}` : "Речная гонка неактивна";
+          const fame = myClan ? ` · Слава клана: ${myClan.fame.toLocaleString("ru-RU")}` : "";
+          const donations = ` · Донаты/нед: ${c.donationsPerWeek.toLocaleString("ru-RU")}`;
+          document.getElementById("clan-subtitle").textContent = `${day}${fame}${donations}`;
+
+          const participants = (rr?.clan?.participants || [])
+            .slice()
+            .sort((a, b) => (b.fame || 0) - (a.fame || 0));
+
+          const tbody = document.getElementById("clan-rows");
+          tbody.innerHTML = "";
+          for (const p of participants) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${p.name}</td><td>${(p.fame || 0).toLocaleString("ru-RU")}</td><td>${p.decksUsedToday || 0}/4</td>`;
+            tbody.append(tr);
+          }
+
+          section.style.display = "";
+        } catch {
+          lastClanTag = "";
+          section.style.display = "none";
+        }
+      }
+
+      window.addEventListener("crownlog:data", loadClan);
+      if (window.state?.profile?.clan?.tag) loadClan();
+    })();
+  </script>
 </body>
 </html>
