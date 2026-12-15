@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-14T13:56:57Z",
+  "fetchedAt": "2026-12-15T06:04:54Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -76,7 +76,7 @@
         "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1241,
+        "count": 1257,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/lZD9MILQv7O-P3XBr_xOLS5idwuz3_7Ws9G60U36yhc.png"
@@ -122,7 +122,7 @@
         "maxLevel": 14,
         "maxEvolutionLevel": 3,
         "rarity": "rare",
-        "count": 880,
+        "count": 879,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/Tex1C48UTq9FKtAX-3tzG0FJmc9jzncUZG3bb5Vf-Ds.png",
@@ -163,7 +163,7 @@
         "level": 11,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 921,
+        "count": 1031,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/l8ZdzzNLcwB4u7ihGgxNFQOjCT_njFuAhZr7D6PRF7E.png"
@@ -411,7 +411,7 @@
         "maxLevel": 16,
         "maxEvolutionLevel": 1,
         "rarity": "common",
-        "count": 6230,
+        "count": 6286,
         "elixirCost": 2,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/7dxh2-yCBy1x44GrBaL29vjqnEEeJXHEAlsi5g6D1eY.png",
@@ -424,7 +424,7 @@
         "level": 10,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1292,
+        "count": 1343,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/hzKNE3QwFcrSrDDRuVW3QY_OnrDPijSiIp-PsWgFevE.png"
@@ -873,7 +873,7 @@
         "level": 10,
         "maxLevel": 11,
         "rarity": "epic",
-        "count": 35,
+        "count": 41,
         "elixirCost": 8,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/npdmCnET7jmVjJvjJQkFnNSNnDxYHDBigbvIAloFMds.png"
@@ -1132,7 +1132,7 @@
         "maxLevel": 8,
         "maxEvolutionLevel": 2,
         "rarity": "legendary",
-        "count": 0,
+        "count": 1,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
@@ -1225,7 +1225,7 @@
         "level": 13,
         "maxLevel": 16,
         "rarity": "common",
-        "count": 10387,
+        "count": 10632,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/LPg7AGjGI3_xmi7gLLgGC50yKM1jJ2teWkZfoHJcIZo.png"
@@ -1239,7 +1239,7 @@
         "maxLevel": 11,
         "maxEvolutionLevel": 1,
         "rarity": "epic",
-        "count": 110,
+        "count": 111,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/9XL5BP2mqzV8kza6KF8rOxrpCZTyuGLp2l413DTjEoM.png",
@@ -1300,7 +1300,7 @@
         "level": 12,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 2202,
+        "count": 2201,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/BGLo3Grsp81c72EpxLLk-Sofk3VY56zahnUNOv3JcT0.png"
@@ -1625,7 +1625,7 @@
         "level": 5,
         "maxLevel": 8,
         "rarity": "legendary",
-        "count": 11,
+        "count": 12,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/NpCrXDEDBBJgNv9QrBAcJmmMFbS7pe3KCY8xJ5VB18A.png"
@@ -1827,7 +1827,7 @@
       }
     ],
     "currentPathOfLegendSeasonResult": {
-      "leagueNumber": 2,
+      "leagueNumber": 3,
       "trophies": 0,
       "rank": null
     }

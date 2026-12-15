@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T13:56:56Z",
+  "updatedAt": "2026-12-15T06:04:54Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
     "clan": "Актив СНГ |||",
     "startingTrophies": null
   },
-  "archivedBattles": 83,
+  "archivedBattles": 105,
   "excludedBattles": 15,
   "summary": {
-    "games": 68,
-    "wins": 39,
-    "losses": 29,
+    "games": 90,
+    "wins": 44,
+    "losses": 46,
     "draws": 0,
-    "crowns": 64,
-    "winRate": 57.35,
-    "averageCrowns": 0.94
+    "crowns": 74,
+    "winRate": 48.89,
+    "averageCrowns": 0.82
   },
   "modes": {
     "Ladder": {
@@ -29,13 +29,13 @@
       "averageCrowns": 0
     },
     "Path of Legends": {
-      "games": 31,
-      "wins": 20,
-      "losses": 11,
+      "games": 53,
+      "wins": 25,
+      "losses": 28,
       "draws": 0,
-      "crowns": 30,
-      "winRate": 64.52,
-      "averageCrowns": 0.97
+      "crowns": 40,
+      "winRate": 47.17,
+      "averageCrowns": 0.75
     },
     "Challenges": {
       "games": 27,
@@ -150,14 +150,14 @@
         },
         "rarity": "common"
       },
-      "lastPlayed": "20261214T095553.082Z",
-      "games": 45,
-      "wins": 27,
-      "losses": 18,
+      "lastPlayed": "20261215T004003.265Z",
+      "games": 62,
+      "wins": 31,
+      "losses": 31,
       "draws": 0,
-      "crowns": 41,
-      "winRate": 60.0,
-      "averageCrowns": 0.91,
+      "crowns": 48,
+      "winRate": 50.0,
+      "averageCrowns": 0.77,
       "modes": {
         "Ladder": {
           "games": 0,
@@ -169,13 +169,13 @@
           "averageCrowns": 0
         },
         "Path of Legends": {
-          "games": 30,
-          "wins": 19,
-          "losses": 11,
+          "games": 47,
+          "wins": 23,
+          "losses": 24,
           "draws": 0,
-          "crowns": 29,
-          "winRate": 63.33,
-          "averageCrowns": 0.97
+          "crowns": 36,
+          "winRate": 48.94,
+          "averageCrowns": 0.77
         },
         "Challenges": {
           "games": 13,
@@ -468,6 +468,424 @@
           "crowns": 5,
           "winRate": 50.0,
           "averageCrowns": 0.83
+        }
+      }
+    },
+    {
+      "id": "26000011-26000021-26000049-26000064-26000065-27000006-28000011-28000014",
+      "cards": [
+        {
+          "id": 26000011,
+          "name": "Valkyrie",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png"
+          },
+          "elixirCost": 4,
+          "evolutionLevel": 2,
+          "rarity": "rare"
+        },
+        {
+          "id": 26000021,
+          "name": "Hog Rider",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/Ubu0oUl8tZkusnkZf8Xv9Vno5IO29Y-jbZ4fhoNJ5oc.png"
+          },
+          "elixirCost": 4,
+          "rarity": "rare"
+        },
+        {
+          "id": 26000049,
+          "name": "Bats",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png"
+          },
+          "elixirCost": 2,
+          "evolutionLevel": 1,
+          "rarity": "common"
+        },
+        {
+          "id": 26000064,
+          "name": "Firecracker",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/c1rL3LO1U2D9-TkeFfAC18gP3AO8ztSwrcHMZplwL2Q.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/c1rL3LO1U2D9-TkeFfAC18gP3AO8ztSwrcHMZplwL2Q.png"
+          },
+          "elixirCost": 3,
+          "rarity": "common"
+        },
+        {
+          "id": 26000065,
+          "name": "Mighty Miner",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/Cd9R56yraxTvJiD8xJ2qT2OdsHyh94FqOAarXpbyelo.png"
+          },
+          "elixirCost": 4,
+          "rarity": "champion"
+        },
+        {
+          "id": 27000006,
+          "name": "Tesla",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/OiwnGrxFMNiHetYEerE-UZt0L_uYNzFY7qV_CA_OxR4.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/OiwnGrxFMNiHetYEerE-UZt0L_uYNzFY7qV_CA_OxR4.png"
+          },
+          "elixirCost": 4,
+          "rarity": "common"
+        },
+        {
+          "id": 28000011,
+          "name": "The Log",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/_iDwuDLexHPFZ_x4_a0eP-rxCS6vwWgTs6DLauwwoaY.png"
+          },
+          "elixirCost": 2,
+          "rarity": "legendary"
+        },
+        {
+          "id": 28000014,
+          "name": "Earthquake",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/XeQXcrUu59C52DslyZVwCnbi4yamID-WxfVZLShgZmE.png"
+          },
+          "elixirCost": 3,
+          "rarity": "rare"
+        }
+      ],
+      "supportCard": {
+        "id": 159000000,
+        "name": "Tower Princess",
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/Nzo5Gjbh7NG6O3Hyu7ev54Pu5zK7vDMR2fbpGdVsS64.png"
+        },
+        "rarity": "common"
+      },
+      "lastPlayed": "20261215T000816.807Z",
+      "games": 3,
+      "wins": 0,
+      "losses": 3,
+      "draws": 0,
+      "crowns": 1,
+      "winRate": 0.0,
+      "averageCrowns": 0.33,
+      "modes": {
+        "Ladder": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Path of Legends": {
+          "games": 3,
+          "wins": 0,
+          "losses": 3,
+          "draws": 0,
+          "crowns": 1,
+          "winRate": 0.0,
+          "averageCrowns": 0.33
+        },
+        "Challenges": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Other": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        }
+      }
+    },
+    {
+      "id": "26000000-26000015-26000018-26000034-26000041-26000056-27000000-28000017",
+      "cards": [
+        {
+          "id": 26000000,
+          "name": "Knight",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/jAj1Q5rclXxU9kVImGqSJxa4wEMfEhvwNQ_4jiGUuqg.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/jAj1Q5rclXxU9kVImGqSJxa4wEMfEhvwNQ_4jiGUuqg.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/jAj1Q5rclXxU9kVImGqSJxa4wEMfEhvwNQ_4jiGUuqg.png"
+          },
+          "elixirCost": 3,
+          "rarity": "common"
+        },
+        {
+          "id": 26000015,
+          "name": "Baby Dragon",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/cjC9n4AvEZJ3urkVh-rwBkJ-aRSsydIMqSAV48hAih0.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/cjC9n4AvEZJ3urkVh-rwBkJ-aRSsydIMqSAV48hAih0.png"
+          },
+          "elixirCost": 4,
+          "evolutionLevel": 1,
+          "rarity": "epic"
+        },
+        {
+          "id": 26000018,
+          "name": "Mini P.E.K.K.A",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/Fmltc4j3Ve9vO_xhHHPEO3PRP3SmU2oKp2zkZQHRZT4.png"
+          },
+          "elixirCost": 4,
+          "rarity": "rare"
+        },
+        {
+          "id": 26000034,
+          "name": "Bowler",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/SU4qFXmbQXWjvASxVI6z9IJuTYolx4A0MKK90sTIE88.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/SU4qFXmbQXWjvASxVI6z9IJuTYolx4A0MKK90sTIE88.png"
+          },
+          "elixirCost": 5,
+          "evolutionLevel": 2,
+          "rarity": "epic"
+        },
+        {
+          "id": 26000041,
+          "name": "Goblin Gang",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/NHflxzVAQT4oAz7eDfdueqpictb5vrWezn1nuqFhE4w.png"
+          },
+          "elixirCost": 3,
+          "rarity": "common"
+        },
+        {
+          "id": 26000056,
+          "name": "Skeleton Barrel",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/vCB4DWCcrGbTkarjcOiVz4aNDx6GWLm0yUepg9E1MGo.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/vCB4DWCcrGbTkarjcOiVz4aNDx6GWLm0yUepg9E1MGo.png"
+          },
+          "elixirCost": 3,
+          "evolutionLevel": 1,
+          "rarity": "common"
+        },
+        {
+          "id": 27000000,
+          "name": "Cannon",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/nZK1y-beLxO5vnlyUhK6-2zH2NzXJwqykcosqQ1cmZ8.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/nZK1y-beLxO5vnlyUhK6-2zH2NzXJwqykcosqQ1cmZ8.png"
+          },
+          "elixirCost": 3,
+          "rarity": "common"
+        },
+        {
+          "id": 28000017,
+          "name": "Giant Snowball",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/7MaJLa6hK9WN2_VIshuh5DIDfGwm0wEv98gXtAxLDPs.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/7MaJLa6hK9WN2_VIshuh5DIDfGwm0wEv98gXtAxLDPs.png"
+          },
+          "elixirCost": 2,
+          "rarity": "common"
+        }
+      ],
+      "supportCard": {
+        "id": 159000000,
+        "name": "Tower Princess",
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/Nzo5Gjbh7NG6O3Hyu7ev54Pu5zK7vDMR2fbpGdVsS64.png"
+        },
+        "rarity": "common"
+      },
+      "lastPlayed": "20261214T151226.965Z",
+      "games": 1,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "crowns": 0,
+      "winRate": 0.0,
+      "averageCrowns": 0.0,
+      "modes": {
+        "Ladder": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Path of Legends": {
+          "games": 1,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0.0,
+          "averageCrowns": 0.0
+        },
+        "Challenges": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Other": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        }
+      }
+    },
+    {
+      "id": "26000000-26000021-26000049-26000064-26000065-27000006-28000011-28000014",
+      "cards": [
+        {
+          "id": 26000000,
+          "name": "Knight",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/jAj1Q5rclXxU9kVImGqSJxa4wEMfEhvwNQ_4jiGUuqg.png",
+            "heroMedium": "https://api-assets.clashroyale.com/cardheroes/300/jAj1Q5rclXxU9kVImGqSJxa4wEMfEhvwNQ_4jiGUuqg.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/jAj1Q5rclXxU9kVImGqSJxa4wEMfEhvwNQ_4jiGUuqg.png"
+          },
+          "elixirCost": 3,
+          "evolutionLevel": 2,
+          "rarity": "common"
+        },
+        {
+          "id": 26000021,
+          "name": "Hog Rider",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/Ubu0oUl8tZkusnkZf8Xv9Vno5IO29Y-jbZ4fhoNJ5oc.png"
+          },
+          "elixirCost": 4,
+          "rarity": "rare"
+        },
+        {
+          "id": 26000049,
+          "name": "Bats",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/EnIcvO21hxiNpoI-zO6MDjLmzwPbq8Z4JPo2OKoVUjU.png"
+          },
+          "elixirCost": 2,
+          "evolutionLevel": 1,
+          "rarity": "common"
+        },
+        {
+          "id": 26000064,
+          "name": "Firecracker",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/c1rL3LO1U2D9-TkeFfAC18gP3AO8ztSwrcHMZplwL2Q.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/c1rL3LO1U2D9-TkeFfAC18gP3AO8ztSwrcHMZplwL2Q.png"
+          },
+          "elixirCost": 3,
+          "rarity": "common"
+        },
+        {
+          "id": 26000065,
+          "name": "Mighty Miner",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/Cd9R56yraxTvJiD8xJ2qT2OdsHyh94FqOAarXpbyelo.png"
+          },
+          "elixirCost": 4,
+          "rarity": "champion"
+        },
+        {
+          "id": 27000006,
+          "name": "Tesla",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/OiwnGrxFMNiHetYEerE-UZt0L_uYNzFY7qV_CA_OxR4.png",
+            "evolutionMedium": "https://api-assets.clashroyale.com/cardevolutions/300/OiwnGrxFMNiHetYEerE-UZt0L_uYNzFY7qV_CA_OxR4.png"
+          },
+          "elixirCost": 4,
+          "rarity": "common"
+        },
+        {
+          "id": 28000011,
+          "name": "The Log",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/_iDwuDLexHPFZ_x4_a0eP-rxCS6vwWgTs6DLauwwoaY.png"
+          },
+          "elixirCost": 2,
+          "rarity": "legendary"
+        },
+        {
+          "id": 28000014,
+          "name": "Earthquake",
+          "iconUrls": {
+            "medium": "https://api-assets.clashroyale.com/cards/300/XeQXcrUu59C52DslyZVwCnbi4yamID-WxfVZLShgZmE.png"
+          },
+          "elixirCost": 3,
+          "rarity": "rare"
+        }
+      ],
+      "supportCard": {
+        "id": 159000000,
+        "name": "Tower Princess",
+        "iconUrls": {
+          "medium": "https://api-assets.clashroyale.com/cards/300/Nzo5Gjbh7NG6O3Hyu7ev54Pu5zK7vDMR2fbpGdVsS64.png"
+        },
+        "rarity": "common"
+      },
+      "lastPlayed": "20261214T160536.985Z",
+      "games": 1,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0,
+      "crowns": 2,
+      "winRate": 100.0,
+      "averageCrowns": 2.0,
+      "modes": {
+        "Ladder": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Path of Legends": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 2,
+          "winRate": 100.0,
+          "averageCrowns": 2.0
+        },
+        "Challenges": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
+        },
+        "Other": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "crowns": 0,
+          "winRate": 0,
+          "averageCrowns": 0
         }
       }
     },
@@ -1291,6 +1709,182 @@
     }
   ],
   "matches": [
+    {
+      "battleTime": "20261215T004003.265Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 3,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261215T003722.262Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261215T003345.271Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T003019.127Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T002709.216Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T002357.099Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 1,
+      "opponentCrowns": 2
+    },
+    {
+      "battleTime": "20261215T002027.066Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261215T001716.966Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T001158.248Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T000816.807Z",
+      "deckId": "26000011-26000021-26000049-26000064-26000065-27000006-28000011-28000014",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261214T161238.153Z",
+      "deckId": "26000011-26000021-26000049-26000064-26000065-27000006-28000011-28000014",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 3
+    },
+    {
+      "battleTime": "20261214T161012.626Z",
+      "deckId": "26000011-26000021-26000049-26000064-26000065-27000006-28000011-28000014",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 1,
+      "opponentCrowns": 2
+    },
+    {
+      "battleTime": "20261214T160536.985Z",
+      "deckId": "26000000-26000021-26000049-26000064-26000065-27000006-28000011-28000014",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261214T153838.835Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 3
+    },
+    {
+      "battleTime": "20261214T153156.025Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261214T152829.714Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261214T152511.322Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261214T152104.458Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261214T151737.460Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261214T151226.965Z",
+      "deckId": "26000000-26000015-26000018-26000034-26000041-26000056-27000000-28000017",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 2
+    },
+    {
+      "battleTime": "20261214T150844.009Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261214T150518.255Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 3
+    },
     {
       "battleTime": "20261214T095553.082Z",
       "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
