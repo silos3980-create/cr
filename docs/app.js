@@ -476,16 +476,23 @@ loadAndRenderClan();
 // === ПОДЕЛИТЬСЯ ПРОФИЛЕМ И ОТКРЫТИЕ ПО ССЫЛКЕ (?tag=...) ===
 function initProfileSharing() {
   const tagEl = $("player-tag");
-  if (!tagEl || $("share-profile-btn")) return;
+  if (!tagEl) return;
 
-  // Создаём аккуратную кнопку рядом с тегом игрока
-  const shareBtn = element("button", "button share-profile-btn", "🔗 Поделиться");
+// Берём кнопку из HTML, а если её нет — создаём
+let shareBtn = $("share-profile-btn");
+if (!shareBtn) {
+  shareBtn = element("button", "button share-profile-btn", "🔗 Поделиться");
   shareBtn.id = "share-profile-btn";
   shareBtn.type = "button";
   shareBtn.style.marginLeft = "8px";
   shareBtn.style.padding = "4px 10px";
   shareBtn.style.fontSize = "12px";
   shareBtn.style.cursor = "pointer";
+  tagEl.insertAdjacentElement("afterend", shareBtn);
+}
+
+if (shareBtn.dataset.bound === "1") return;
+shareBtn.dataset.bound = "1";
 
   shareBtn.addEventListener("click", async () => {
     const rawTag = state.externalTag || state.stats?.player?.tag || tagEl.textContent || "";
