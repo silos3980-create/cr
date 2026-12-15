@@ -531,8 +531,6 @@ shareBtn.dataset.bound = "1";
     }
   });
 
-  tagEl.insertAdjacentElement("afterend", shareBtn);
-
   // Синхронизируем ?tag= в адресной строке при смене игрока
   window.addEventListener("crownlog:data", () => {
     const activeTag = (state.externalTag || state.stats?.player?.tag || "").replace(/^#/, "").trim().toUpperCase();
