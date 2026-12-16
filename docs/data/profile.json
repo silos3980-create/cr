@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-16T02:12:53Z",
+  "fetchedAt": "2026-12-16T21:55:02Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
@@ -90,7 +90,7 @@
         "maxLevel": 14,
         "maxEvolutionLevel": 3,
         "rarity": "rare",
-        "count": 773,
+        "count": 798,
         "elixirCost": 5,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/Axr4ox5_b7edmLsoHxBX3vmgijAIibuF6RImTbqLlXE.png",
@@ -464,7 +464,7 @@
         "level": 11,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 335,
+        "count": 339,
         "elixirCost": 6,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/Ie07nQNK9CjhKOa4-arFAewi4EroqaA-86Xo7r5tx94.png"
@@ -696,7 +696,7 @@
         "level": 10,
         "maxLevel": 14,
         "rarity": "rare",
-        "count": 1282,
+        "count": 1289,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/KdwXcoigS2Kg-cgA7BJJIANbUJG6SNgjetRQ-MegZ08.png"
@@ -750,7 +750,7 @@
         "level": 8,
         "maxLevel": 11,
         "rarity": "epic",
-        "count": 48,
+        "count": 54,
         "elixirCost": 4,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/UogMnGHQXT-TOVXRxslKdAKXUPhqUvrD_hV9x8lbzdE.png"
@@ -788,13 +788,13 @@
       {
         "name": "Dart Goblin",
         "id": 26000040,
-        "level": 13,
+        "level": 14,
         "starLevel": 2,
         "evolutionLevel": 1,
         "maxLevel": 14,
         "maxEvolutionLevel": 1,
         "rarity": "rare",
-        "count": 1400,
+        "count": 0,
         "elixirCost": 3,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/BmpK3bqEAviflqHCdxxnfm-_l3pRPJw3qxHkwS55nCY.png",
@@ -873,7 +873,7 @@
         "level": 10,
         "maxLevel": 11,
         "rarity": "epic",
-        "count": 41,
+        "count": 46,
         "elixirCost": 8,
         "iconUrls": {
           "medium": "https://api-assets.clashroyale.com/cards/300/npdmCnET7jmVjJvjJQkFnNSNnDxYHDBigbvIAloFMds.png"
