@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T06:04:54Z",
+  "updatedAt": "2026-12-16T02:12:52Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
     "clan": "Актив СНГ |||",
     "startingTrophies": null
   },
-  "archivedBattles": 105,
+  "archivedBattles": 113,
   "excludedBattles": 15,
   "summary": {
-    "games": 90,
-    "wins": 44,
-    "losses": 46,
+    "games": 98,
+    "wins": 48,
+    "losses": 50,
     "draws": 0,
-    "crowns": 74,
-    "winRate": 48.89,
+    "crowns": 80,
+    "winRate": 48.98,
     "averageCrowns": 0.82
   },
   "modes": {
@@ -29,12 +29,12 @@
       "averageCrowns": 0
     },
     "Path of Legends": {
-      "games": 53,
-      "wins": 25,
-      "losses": 28,
+      "games": 61,
+      "wins": 29,
+      "losses": 32,
       "draws": 0,
-      "crowns": 40,
-      "winRate": 47.17,
+      "crowns": 46,
+      "winRate": 47.54,
       "averageCrowns": 0.75
     },
     "Challenges": {
@@ -150,12 +150,12 @@
         },
         "rarity": "common"
       },
-      "lastPlayed": "20261215T004003.265Z",
-      "games": 62,
-      "wins": 31,
-      "losses": 31,
+      "lastPlayed": "20261215T151803.558Z",
+      "games": 70,
+      "wins": 35,
+      "losses": 35,
       "draws": 0,
-      "crowns": 48,
+      "crowns": 54,
       "winRate": 50.0,
       "averageCrowns": 0.77,
       "modes": {
@@ -169,13 +169,13 @@
           "averageCrowns": 0
         },
         "Path of Legends": {
-          "games": 47,
-          "wins": 23,
-          "losses": 24,
+          "games": 55,
+          "wins": 27,
+          "losses": 28,
           "draws": 0,
-          "crowns": 36,
-          "winRate": 48.94,
-          "averageCrowns": 0.77
+          "crowns": 42,
+          "winRate": 49.09,
+          "averageCrowns": 0.76
         },
         "Challenges": {
           "games": 13,
@@ -1709,6 +1709,70 @@
     }
   ],
   "matches": [
+    {
+      "battleTime": "20261215T151803.558Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T151437.643Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T151008.661Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 2,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T150450.085Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 0,
+      "opponentCrowns": 1
+    },
+    {
+      "battleTime": "20261215T150121.216Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261215T145547.271Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "losses",
+      "crowns": 1,
+      "opponentCrowns": 3
+    },
+    {
+      "battleTime": "20261215T145317.312Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
+    {
+      "battleTime": "20261215T144758.490Z",
+      "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
+      "mode": "Path of Legends",
+      "result": "wins",
+      "crowns": 1,
+      "opponentCrowns": 0
+    },
     {
       "battleTime": "20261215T004003.265Z",
       "deckId": "26000011-26000041-26000049-26000056-26000058-26000102-27000003-28000011",
