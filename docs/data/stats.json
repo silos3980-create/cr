@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T21:55:02Z",
+  "updatedAt": "2026-12-17T15:08:17Z",
   "player": {
     "tag": "#2098L9UP0C",
     "name": "lost in prime?",
     "clan": "Актив СНГ |||",
-    "startingTrophies": null
+    "startingTrophies": 14000
   },
-  "archivedBattles": 121,
-  "excludedBattles": 15,
+  "archivedBattles": 122,
+  "excludedBattles": 16,
   "summary": {
     "games": 106,
     "wins": 50,
