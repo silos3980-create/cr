@@ -171,12 +171,6 @@
   }
 
   $("player-form").addEventListener("submit", (event) => { event.preventDefault(); openPlayer($("tag-input").value); });
-  $("home-profile").addEventListener("click", () => {
-    state.externalTag = null;
-    $("open-player").disabled = false;
-    $("account-status").textContent = "Основной аккаунт: постоянный архив GitHub Actions. Локальные профили сохранены отдельно.";
-    loadData();
-  });
   $("worker-url").value = configuredWorker();
   $("worker-form").addEventListener("submit", (event) => {
     event.preventDefault();
