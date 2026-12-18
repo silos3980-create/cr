@@ -354,7 +354,11 @@ $("deck-dialog").addEventListener("click", (event) => {
   if (event.target === $("deck-dialog") && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) $("deck-dialog").close();
 });
 $("more-matches").addEventListener("click", () => { state.limit += 20; renderMatches(deckMatches()); });
-loadData();
+const initialTag = new URLSearchParams(window.location.search).get("tag");
+if (!initialTag) {
+  $("status").textContent = "Введи тег игрока или нажми «Основной аккаунт»";
+  if ($("clan-section")) $("clan-section").style.display = "none";
+}
 function buildDeckDeepLink(deck) {
   const ids = (deck.cards || []).map((c) => c.id).join(";");
   const tt = deck.supportCard?.id ? `&tt=${deck.supportCard.id}` : "";
